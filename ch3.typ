@@ -7,8 +7,32 @@
   #text(size: 9.8pt)[
     #strong[本章主线]：从一维走向多维——用联合分布函数 / 联合分布律 / 联合密度描述 $(X,Y)$ 的整体规律；
     由联合分布求边缘分布、条件分布；判断独立性；求多元函数的分布（卷积、变换、极值）；最后用协方差、相关系数刻画变量间的线性关联。
-    核心提醒：*联合分布决定一切，边缘分布一般不能反推联合分布*。
+    核心提醒：#key[联合分布决定一切，边缘分布一般不能反推联合分布]。
   ]
+]
+
+#exam("本章重点分级")[
+  #table(
+    columns: (1.55fr, 0.6fr, 2.25fr),
+    align: (left, center, left),
+    stroke: 0.4pt + rgb("#C9D3E0"),
+    fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
+    table.header([知识点], [等级], [常见考法]),
+    [联合分布函数 / 密度], [★★★], [求 $F$、求 $f$、矩形概率],
+    [边缘分布], [★★★], [行和 / 列和、积分求边缘],
+    [条件分布], [★★★], [#hl[条件密度] / 条件分布律、连续贝叶斯],
+    [独立性], [★★★], [判断独立、分解密度 / 分布律],
+    [和的分布与卷积], [★★★], [离散卷积、连续卷积、可加性],
+    [变量变换], [★★], [雅可比、线性变换、极坐标],
+    [极值 / 商的分布], [★★], [$F^n$、$1-(1-F)^n$、商公式],
+    [多元正态], [★★], [性质、条件分布、$rho=0$],
+    [协方差 / 相关系数], [★★★], [计算、#hl[不相关]与独立],
+  )
+]
+
+#insight("本章一句话")[
+  #key[联合分布是全部信息]：边缘、条件、独立、函数的分布、协方差都由它推出；
+  反之，#key[边缘分布不能反推联合分布]。做题先问“已知的是联合、边缘还是条件？”
 ]
 
 == 联合分布函数
@@ -31,14 +55,14 @@
   + 对每个变量单调不减；
   + 对每个变量右连续；
   + $F(x,-oo)=F(-oo,y)=0$，$F(+oo,+oo)=1$；
-  + #strong[矩形不等式]：对任意 $a<=b$，$c<=d$，
+  + #strong[#hl[矩形不等式]]：对任意 $a<=b$，$c<=d$，
     $ P(a<X<=b, c<Y<=d) = F(b,d)-F(b,c)-F(a,d)+F(a,c) >= 0. $
   反之，满足这四条的函数必是某个二元随机向量的联合分布函数。
 ]
 
 #example("反例：F(x,y)=1{x+y≥0} 不是联合分布函数")[
   令
-  $ F(x,y) = cases(1 & quad quad x+y>=0, 0 & quad quad x+y<0). $
+  $ F(x,y) = cases(1 & quad x+y>=0, 0 & quad x+y<0). $
   它关于 $x,y$ 单调不减、右连续，且 $F(-oo,y)=F(x,-oo)=0$，$F(+oo,+oo)=1$。
   但取 $a=c=-0.5$，$b=d=1$，则
   $ F(1,1)-F(1,-0.5)-F(-0.5,1)+F(-0.5,-0.5) = 1-1-1+0 = -1 < 0, $
@@ -54,8 +78,16 @@
 ]
 
 #note("联合与边缘的关系")[
-  联合分布 $F$ 可以唯一确定边缘分布 $F_X,F_Y$；反之，已知边缘分布一般不能确定联合分布
+  联合分布 $F$ 可以唯一确定边缘分布 $F_X,F_Y$；反之，#hl[已知边缘分布一般不能确定联合分布]
   （不同的相依结构可以有相同的边缘）。这是本章最重要的“信息不对称”。
+]
+
+#method("二维离散：表格法")[
+  + #strong[画表]：行是 $X$ 的取值，列是 $Y$ 的取值，格子里填 $p_(i j)$；先检查 $sum p_(i j)=1$。
+  + #strong[求边缘]：行和 $p_(i dot)$、列和 $p_(dot j)$，写在表的最右列 / 最下行。
+  + #strong[判独立]：逐格检查 $p_(i j)=p_(i dot)p_(dot j)$；#key[只要有一格不等就不独立]。
+  + #strong[求条件]：$p_(i|j)=p_(i j)/p_(dot j)$，固定一列后重新归一化。
+  + #strong[求函数]：把 $(x_i,y_j)$ 映射为 $z=g(x_i,y_j)$，相同 $z$ 的概率相加。
 ]
 
 == 二维离散型随机向量
@@ -158,6 +190,14 @@
   这是“把 $C$ 与 $A union B$ 合并”后的三项分布。
 ]
 
+#method("二维连续：积分法（先画支撑域）")[
+  + #strong[画支撑域]：由 $f(x,y)>0$ 写不等式，画出区域 $D$；这是所有积分限的来源。
+  + #strong[求边缘]：固定 $x$，对 $y$ 积分得 $f_X(x)$；固定 $y$，对 $x$ 积分得 $f_Y(y)$。
+  + #strong[求概率]：$P((X,Y) in G)=integral.double_G f(x,y) dif x dif y$，先画 $G$ 再定限。
+  + #strong[判独立]：验证 $f(x,y)=f_X(x)f_Y(y)$ 几乎处处成立；#key[支撑域必须是直积]。
+  + #strong[检查]：$integral.double f=1$，边缘积分为 1。
+]
+
 == 二维连续型随机向量
 
 #defn("联合密度函数")[
@@ -177,7 +217,7 @@
 
 #defn("区域上的均匀分布")[
   设区域 $D$ 的面积为 $S_D$（有限正数），若 $(X,Y)$ 的密度为
-  $ f(x,y) = cases(1/S_D & quad quad (x,y) in D, 0 & quad quad "其他"), $
+  $ f(x,y) = cases(1/S_D & quad (x,y) in D, 0 & quad "其他"), $
   则称 $(X,Y)$ 在 $D$ 上服从#strong[均匀分布]。
   此时对任意 $G subset D$，$P((X,Y) in G)=S_G/S_D$——这就是二维几何概型。
 ]
@@ -188,12 +228,12 @@
 ]
 
 #thm("连续型随机向量独立的充要条件")[
-  $ X,Y "独立" <==> f(x,y)=f_X(x) f_Y(y) quad "几乎处处成立". $
+  $ X,Y "独立" <==> #key[$f(x,y)=f_X(x) f_Y(y)$] quad "几乎处处成立". $
 ]
 
 #example("指数型联合密度")[
   设 $(X,Y)$ 的密度为
-  $ f(x,y) = cases(2 "e"^(-(2x+y)) & quad quad x>0, y>0, 0 & quad quad "其他"). $
+  $ f(x,y) = cases(2 "e"^(-(2x+y)) & quad x>0 "且" y>0, 0 & quad "其他"). $
   (1) 求 $F(x,y)$；(2) 求 $P(Y<=X)$。
 
   #strong[解] (1) 当 $x>0,y>0$ 时，
@@ -206,7 +246,7 @@
 
 #example("三角形区域上的密度")[
   设 $(X,Y)$ 的密度为
-  $ f(x,y) = cases(6 & quad quad x^2<=y<=x, 0 & quad quad "其他"). $
+  $ f(x,y) = cases(6 & quad x^2<=y<=x, 0 & quad "其他"). $
   (1) 求边缘密度 $f_X,f_Y$；(2) 判断 $X,Y$ 是否独立。
 
   #strong[解] 区域 $D={x^2<=y<=x}$ 满足 $0<=x<=1$。
@@ -234,6 +274,13 @@
   若进一步求 $P(|X-Y|<=5)$ 之类，只需在区域 $|x-y|<=5$ 上积分。
 ]
 
+#insight("独立性 = 联合分布可因子分解")[
+  $X,Y$ 独立 $<==>$ $F(x,y)=F_X(x)F_Y(y)$ $<==>$ $f(x,y)=f_X(x)f_Y(y)$（连续）或 $p_(i j)=p_(i dot)p_(dot j)$（离散）。
+  #key[几何判据]：#hl[如果支撑域不是“矩形直积”]（三角形、圆盘、$x^2<=y<=x$），通常不独立；
+  因为知道一个变量会限制另一个变量的范围。
+  #strong[注意]：$g(X)$ 与 $h(Y)$ 独立不能反推 $X,Y$ 独立（除非 $g,h$ 是一一映射）。
+]
+
 == 独立性
 
 #defn("随机变量的独立性")[
@@ -259,6 +306,14 @@
   若联合密度的支撑区域不是“矩形直积”形状（例如三角形、圆盘），通常不独立；
   若 $f(x,y)$ 能分解成 $g(x)h(y)$ 且支撑区域也是直积，则独立。
   但“能分解”要在整个平面上成立，不能只在某区域内部看。
+]
+
+#method("求 Z=g(X,Y) 的四把工具")[
+  + #strong[分布函数法（万能）]：$F_Z(z)=P(g(X,Y)<=z)=integral.double_(g(x,y)<=z) f(x,y) dif x dif y$，再求导。
+  + #strong[卷积（专用于和）]：#key[独立时] $f_(X+Y)(z)=integral f_X(x)f_Y(z-x) dif x$。
+  + #strong[变换法（一一映射）]：引入辅助变量 $V$，求 $(Z,V)$ 的联合密度，再积掉 $V$。
+  + #strong[极值公式]：$F_max=[F]^n$，$F_min=1-[1-F]^n$；联合极值用两支相加。
+  #strong[选择顺序]：和 / 商优先卷积或公式；一般 $g$ 用分布函数法；一一映射用变换法；极值用极值公式。
 ]
 
 == 二维随机向量函数的分布
@@ -371,13 +426,21 @@ $ F_Z(z)=P(X+Y<=z)=integral.double_(x+y<=z) f(x,y) dif x dif y = integral_(-oo)^
   称 $R$ 服从#strong[Rayleigh 分布]。它与 $Theta ~ U(0,2pi)$ 独立。
 ]
 
+#method("变量变换四步")[
+  + #strong[写变换]：$y_i=g_i(x_1,dots,x_k)$，确认是一一映射。
+  + #strong[求逆]：解出 $x_i=g_i^(-1)(y_1,dots,y_k)$。
+  + #strong[算雅可比]：$J=partial(x_1,dots,x_k)/partial(y_1,dots,y_k)$，取#key[绝对值]。
+  + #strong[代公式]：$q(y)=f(g^(-1)(y)) abs(J)$，并写出 $y$ 的取值范围。
+  #strong[检查]：$integral q(y) dif y=1$；线性变换时 $J$ 是常数。
+]
+
 == 多元随机向量的变换
 
 #defn("一一变换的密度公式")[
   设 $X=(X_1,dots,X_k)$ 的密度为 $f(x_1,dots,x_k)$，变换
   $ Y_i = g_i(X_1,dots,X_k), quad i=1,dots,k $
   是一一对应，逆变换 $x=g^(-1)(y)$ 有连续偏导。记雅可比行列式
-  $ J = frac(partial(x_1,dots,x_k), partial(y_1,dots,y_k)) = det(mat(frac(partial x_1,partial y_1), dots, frac(partial x_1,partial y_k); dots, dots, dots; frac(partial x_k,partial y_1), dots, frac(partial x_k,partial y_k))). $
+  其中 $J$ 是 $k times k$ 矩阵，其第 $(i,j)$ 元为 $frac(partial x_i, partial y_j)$。
   则 $Y$ 的密度为
   $ q(y_1,dots,y_k) = f(g^(-1)(y_1,dots,y_k)) abs(J), quad (y_1,dots,y_k) in "值域" D. $
 ]
@@ -399,7 +462,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 #example("最大值、最小值的联合分布")[
   设 $X,Y$ 独立同分布，密度 $f$。令 $U=max(X,Y)$，$V=min(X,Y)$。
   由 §3.5 的结果，$g(u,v)=2 f(u) f(v)$（$u>v$）。
-  也可用变换法验证：逆变换有两支 $(x,y)=(u,v)$ 与 $(v,u)$，两支的雅可比绝对值均为 1，故相加。
+  也可用变换法验证：逆变换有两支 $(x,y)=(u,v)$ 与 $(v,u)$，两支的#hl[雅可比绝对值均为 1]，故相加。
 ]
 
 #example("和与比的联合变换")[
@@ -477,6 +540,12 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
   其任意线性变换、任意边缘、任意条件分布仍为正态。这是它在统计中地位核心的原因。
 ]
 
+#insight("条件分布 = 在切片上重新归一化")[
+  连续型给定 $Y=y$ 后，$X$ 的分布是联合密度在直线 $Y=y$ 上的#key[切片]，再除以边缘密度 $f_Y(y)$。
+  所以条件密度一定非负、积分为 1；条件期望 $op("E")(X mid Y=y)$ 就是这条切片上的平均值。
+  二元正态的条件分布仍是正态，均值随 $y$ 线性移动，方差变小（$sigma_1^2(1-rho^2)$）——这是“知道 $Y$ 后 $X$ 的不确定性下降”。
+]
+
 == 条件分布
 
 #defn("离散型条件分布律")[
@@ -493,7 +562,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 #defn("连续型条件密度")[
   设 $(X,Y)$ 的联合密度为 $f(x,y)$，边缘密度 $f_Y(y)>0$。称
   $ f_(X|Y)(x|y) = frac(f(x,y), f_Y(y)) $
-  为在 $Y=y$ 条件下 $X$ 的#strong[条件密度]。它满足非负性与规范性：
+  为在 $Y=y$ 条件下 $X$ 的#strong[条件密度]：#key[#hl[联合密度除以边缘密度]]。它满足非负性与规范性：
   $ f_(X|Y)(x|y)>=0, quad integral_(-oo)^(+oo) f_(X|Y)(x|y) dif x = 1. $
   条件分布函数：
   $ F_(X|Y)(x|y) = P(X<=x mid Y=y) = integral_(-oo)^x f_(X|Y)(u|y) dif u. $
@@ -539,6 +608,13 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
   两个正态密度的卷积仍是正态，均值为 $mu$，方差为 $sigma_1^2+sigma_2^2$，故
   $ Y ~ N(mu, sigma_1^2+sigma_2^2). $
   直观：$Y=X+epsilon$，其中 $X ~ N(mu,sigma_1^2)$，$epsilon ~ N(0,sigma_2^2)$ 独立，故方差相加。
+]
+
+#method("协方差与相关系数：三步算")[
+  + #strong[算三个期望]：$op("E")X$、$op("E")Y$、$op("E")(X Y)$（用联合密度 / 联合分布律，或 LOTUS）。
+  + #strong[套公式]：$op("Cov")(X,Y)=op("E")(X Y)-op("E")X op("E")Y$；$rho=op("Cov")(X,Y)/(sigma_X sigma_Y)$。
+  + #strong[判关系]：独立 $=>$ $op("Cov")=0$；反之不成立（除二元正态）。$|rho|=1$ $<==>$ 几乎必然线性关系。
+  #strong[简化技巧]：对称区域（圆盘、正方形）常由对称性直接得 $op("Cov")=0$；线性组合用双线性展开。
 ]
 
 == 多元随机向量的数字特征
@@ -634,7 +710,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
   + $Sigma$ 对称且半正定：对任意向量 $a$，$a' Sigma a=op("Var")(a'X)>=0$；
   + 若 $Y=A X+b$，则 $Sigma_Y=A Sigma_X A'$；
   + $X,Y$ 不相关 $<==>$ $op("Cov")(X,Y)=0$ $<==>$ $Sigma$ 的非对角元为 0（二元情形）；
-  + 对二元正态，$X,Y$ 独立 $<==>$ $rho=0$ $<==>$ $Sigma$ 为对角阵。这一等价#strong[只对正态分布成立]。
+  + 对二元正态，$X,Y$ 独立 $<==>$ $rho=0$ $<==>$ $Sigma$ 为对角阵。这一等价#key[#hl[只对正态分布成立]]。
 ]
 
 #example("多项分布的协方差矩阵")[
@@ -647,7 +723,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 
 #note("相关系数的符号")[
   $rho>0$ 称为#strong[正相关]（一个变量增大时另一个倾向于增大）；$rho<0$ 为#strong[负相关]；
-  $rho=0$ 为#strong[不相关]（只表示没有线性关系）。
+  $rho=0$ 为#strong[不相关]（#key[#hl[只表示没有线性关系]]）。
   $|rho|$ 越接近 1，线性关系越强；$|rho|=1$ 时几乎必然落在一条直线上。
 ]
 
@@ -670,7 +746,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 
 #defn("条件期望")[
   给定 $Y=y$，$X$ 的条件期望定义为
-  $ op("E")(X mid Y=y) = cases(sum_i x_i P(X=x_i mid Y=y) & quad quad "离散型", integral_(-oo)^(+oo) x f_(X|Y)(x|y) dif x & quad quad "连续型"). $
+  $ op("E")(X mid Y=y) = cases(sum_i x_i P(X=x_i mid Y=y) & quad "离散型", integral_(-oo)^(+oo) x f_(X|Y)(x|y) dif x & quad "连续型"). $
   记 $h(y)=op("E")(X mid Y=y)$，则 $op("E")(X mid Y)=h(Y)$ 是 $Y$ 的函数，本身也是随机变量。
 ]
 
@@ -725,6 +801,13 @@ $ op("E")[op("E")(X mid Y)] = integral_(-oo)^(+oo) paren(integral_(-oo)^(+oo) x 
   + 最大熵原理：在已知约束下选熵最大的分布；
   + 交叉熵损失：$H(P,Q)=-sum p log q$，最小化它等价于最小化 $D_"KL"(P||Q)$；
   + 互信息可用于特征选择、独立性检验。
+]
+
+#extend("本章到后续")[
+  + #strong[联合分布 → Copula]：边缘分布 + 相依结构（Copula）才能确定联合分布；本章的“边缘不能反推联合”在金融相关性建模中就是 Copula 的作用。
+  + #strong[条件分布 → 回归]：$op("E")(Y mid X=x)$ 就是回归函数；线性回归、机器学习中的条件均值都在这里。
+  + #strong[协方差 → PCA / 因子模型]：协方差矩阵的特征值分解是主成分分析的核心。
+  + #strong[熵 / 互信息 → 机器学习]：交叉熵损失、互信息特征选择、变分推断都建立在本章补充内容上。
 ]
 
 == 本章方法总结

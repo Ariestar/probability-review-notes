@@ -78,15 +78,15 @@
   #set par(first-line-indent: 0em)
   + $P(B mid A)=frac(P(A B),P(A))$；$P(A B)=P(A)P(B mid A)$。
   + $P(B)=sum_i P(A_i)P(B mid A_i)$；$P(A_i mid B)=frac(P(A_i)P(B mid A_i),sum_j P(A_j)P(B mid A_j))$。
-  + $B(n,p)$：$C_n^k p^k q^(n-k)$；$P(lambda)$：$lambda^k "e"^(-lambda)\/k!$；$H(N,M,n)$：$C_M^k C_(N-M)^(n-k)\/C_N^n$。
-  + $G(p)$：$q^(k-1)p$；$U(a,b)$：$1\/(b-a)$；$"Exp"(lambda)$：$lambda "e"^(-lambda x)$。
-  + $N(mu,sigma^2)$ 标准化：$Z=(X-mu)\/sigma$，$P(a<=X<=b)=Phi((b-mu)\/sigma)-Phi((a-mu)\/sigma)$。
+  + $B(n,p)$：$C_n^k p^k q^(n-k)$；$P(lambda)$：$lambda^k "e"^(-lambda)/k!$；$H(N,M,n)$：$C_M^k C_(N-M)^(n-k)/C_N^n$。
+  + $G(p)$：$q^(k-1)p$；$U(a,b)$：$1/(b-a)$；$"Exp"(lambda)$：$lambda "e"^(-lambda x)$。
+  + $N(mu,sigma^2)$ 标准化：$Z=(X-mu)/sigma$，$P(a<=X<=b)=Phi((b-mu)/sigma)-Phi((a-mu)/sigma)$。
   + 卷积：$f_(X+Y)(z)=integral f_X(x)f_Y(z-x) dif x$（独立）。
   + 极值：$F_max=[F]^n$，$F_min=1-[1-F]^n$。
-  + 变换：$f_Y(y)=f_X(g^(-1)(y)) abs(dif g^(-1)(y)\/dif y)$。
+  + 变换：$f_Y(y)=f_X(g^(-1)(y)) abs(dif g^(-1)(y)/dif y)$。
   + $op("E")(g(X))=sum g(x_k)p_k$ 或 $integral g(x)f(x) dif x$。
   + $op("Var")(X)=op("E")(X^2)-(op("E")X)^2$；$op("Var")(a X+b)=a^2op("Var")(X)$。
-  + $op("Cov")(X,Y)=op("E")(X Y)-op("E")X op("E")Y$；$rho=op("Cov")\/(sigma_X sigma_Y)$，$|rho|<=1$。
+  + $op("Cov")(X,Y)=op("E")(X Y)-op("E")X op("E")Y$；$rho=op("Cov")/(sigma_X sigma_Y)$，$|rho|<=1$。
   + 二元正态条件：$X mid Y=y ~ N(mu_1+rho frac(sigma_1,sigma_2)(y-mu_2), sigma_1^2(1-rho^2))$。
 ]
 
