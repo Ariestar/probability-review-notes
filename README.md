@@ -2,7 +2,7 @@
 
 作者：**wolllf** — <https://github.com/Ariestar>
 
-按武汉大学 2026 秋季学期课件整理的前三章复习笔记，共 55 页，Typst 排版。
+按武汉大学 2026 秋季学期课件整理的前三章复习笔记，共 61 页，Typst 排版。
 
 - GitCafe：<https://git.cafe/ariestar/probability-review-notes>
 - GitHub：<https://github.com/Ariestar/probability-review-notes>
@@ -13,12 +13,12 @@
 - **第二章 随机变量及其分布**：分布函数、离散 / 连续分布、随机变量函数的分布、期望、方差、矩与分位数。
 - **第三章 多维随机向量**：联合 / 边缘 / 条件分布、独立性、卷积、变量变换、多元正态、协方差与相关系数、条件期望、熵与互信息。
 - 每章含：**重点分级、理解框、方法模板、例题全解、易错点、扩展联系**。
-- 附录：常见分布总表、考前 30 分钟速记、公式速查、23 条高频易错点、复习路线。
+- 附录：常见分布总表、第九 / 十周作业题精选、考前 30 分钟速记、公式速查、23 条高频易错点、复习路线。
 
 ## 编译
 
 ```bash
-typst compile main.typ
+typst compile main.typ "概率论前三章复习笔记.pdf"
 ```
 
 依赖：Typst 0.15+；字体使用 Times New Roman / SimSun / Microsoft YaHei（Windows 自带）。
@@ -31,7 +31,7 @@ typst compile main.typ
 | `ch1.typ` / `ch2.typ` / `ch3.typ` | 第一至三章正文 |
 | `appendix.typ` | 分布总表、速记、公式、易错点 |
 | `template.typ` | 定义 / 定理 / 例题 / 方法 / 理解 / 扩展等组件 |
-| `main.pdf` | 编译产物 |
+| `概率论前三章复习笔记.pdf` | 编译产物（61 页） |
 
 ## 说明
 
