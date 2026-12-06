@@ -18,7 +18,7 @@
 ## 编译
 
 ```bash
-typst compile main.typ "概率论前三章复习笔记.pdf"
+typst compile main.typ
 ```
 
 依赖：Typst 0.15+；字体使用 Times New Roman / SimSun / Microsoft YaHei（Windows 自带）。
@@ -32,7 +32,7 @@ typst compile main.typ "概率论前三章复习笔记.pdf"
 | `appendix.typ` | 分布总表、作业题精选、速记、公式、易错点 |
 | `模拟考题.typ` / `模拟考题与详解.pdf` | 题型套路 + 随堂练 + A/B 两卷模拟题与详解（9 页） |
 | `template.typ` | 定义 / 定理 / 例题 / 方法 / 理解 / 扩展等组件 |
-| `概率论前三章复习笔记.pdf` | 编译产物（60 页） |
+| `main.pdf` | 编译产物（60 页） |
 
 ## 说明
 
