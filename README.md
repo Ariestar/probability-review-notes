@@ -2,7 +2,7 @@
 
 作者：**wolllf** — <https://github.com/Ariestar>
 
-按武汉大学 2026 秋季学期课件整理的前三章复习笔记，共 61 页，Typst 排版。
+按武汉大学 2026 秋季学期课件整理的前三章复习笔记，共 60 页，Typst 排版。
 
 - GitCafe：<https://git.cafe/ariestar/probability-review-notes>
 - GitHub：<https://github.com/Ariestar/probability-review-notes>
@@ -31,7 +31,7 @@ typst compile main.typ "概率论前三章复习笔记.pdf"
 | `ch1.typ` / `ch2.typ` / `ch3.typ` | 第一至三章正文 |
 | `appendix.typ` | 分布总表、速记、公式、易错点 |
 | `template.typ` | 定义 / 定理 / 例题 / 方法 / 理解 / 扩展等组件 |
-| `概率论前三章复习笔记.pdf` | 编译产物（61 页） |
+| `概率论前三章复习笔记.pdf` | 编译产物（60 页） |
 
 ## 说明
 
