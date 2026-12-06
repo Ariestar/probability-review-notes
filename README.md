@@ -4,6 +4,9 @@
 
 按武汉大学 2026 秋季学期课件整理的前三章复习笔记，共 55 页，Typst 排版。
 
+- GitCafe：<https://git.cafe/ariestar/probability-review-notes>
+- GitHub：<https://github.com/Ariestar/probability-review-notes>
+
 ## 内容
 
 - **第一章 随机事件与概率**：样本空间、事件运算、频率、古典 / 几何概型、公理化、条件概率、全概率与贝叶斯、独立性。
