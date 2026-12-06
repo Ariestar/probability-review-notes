@@ -11,6 +11,28 @@
   ]
 ]
 
+#exam("本章重点分级")[
+  #table(
+    columns: (1.5fr, 0.6fr, 2.3fr),
+    align: (left, center, left),
+    stroke: 0.4pt + rgb("#C9D3E0"),
+    fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
+    table.header([知识点], [等级], [常见考法]),
+    [分布函数与性质], [★★★], [求 $F(x)$、用 $F$ 算概率、判断类型],
+    [离散型与常见分布], [★★★], [分布律、二项 / 泊松 / 超几何 / 几何],
+    [连续型与常见分布], [★★★], [密度、均匀 / 指数 / 正态、查表],
+    [随机变量函数的分布], [★★★], [离散列表、连续 CDF / 微分法、非单调多根],
+    [数学期望], [★★★], [定义、LOTUS、线性性、常见分布期望],
+    [方差], [★★★], [定义 / 公式、性质、Chebyshev],
+    [矩 / 分位数 / 偏度峰度], [★★], [概念、计算],
+  )
+]
+
+#insight("本章一句话")[
+  分布函数 $F$ 是随机变量的#hl[完整身份证]；离散看“列表”，连续看“密度”，
+  求函数的分布就是#hl[把 $Y$ 的事件翻译回 $X$ 的事件]；期望 / 方差只是分布的两种“摘要”。
+]
+
 == 随机变量与分布函数
 
 #defn("随机变量")[
@@ -28,7 +50,7 @@
 #example("两枚骰子的收益")[
   掷两枚骰子，规定：点数和为 12 中奖 1 万元，和为 11 中奖 5000 元，和为 10 中奖 1000 元，其余不中奖。
   用 $X$ 表示参与者收益，则 $X$ 是随机变量：
-  $ X(omega) = cases(10000 & quad quad omega=(6,6), 5000 & quad quad omega in {(5,6),(6,5)}, 1000 & quad quad omega in {(4,6),(5,5),(6,4)}, 0 & quad quad "其他") $
+  $ X(omega) = cases(10000 & quad omega=(6,6), 5000 & quad omega in {(5,6),(6,5)}, 1000 & quad omega in {(4,6),(5,5),(6,4)}, 0 & quad "其他") $
   更清楚地，$P(X=10000)=1/36$，$P(X=5000)=2/36$，$P(X=1000)=3/36$，$P(X=0)=30/36$。
 ]
 
@@ -66,7 +88,7 @@
 #note("分布函数与随机变量")[
   + 不同的随机变量可以有相同的分布函数（例如掷一枚均匀硬币与掷一枚均匀骰子，只记录“是否出现 6”，可构造不同样本空间但同一分布）。
   + 分布函数相同，不意味着随机变量相同；分布只刻画“取值的概率规律”，不刻画样本空间上的具体构造。
-  + 分布函数完整决定随机变量的所有概率性质。
+  + #hl[分布函数完整决定随机变量的所有概率性质]。
 ]
 
 == 离散型随机变量
@@ -110,7 +132,7 @@
 ]
 
 #defn("二项分布")[
-  在 $n$ 重伯努利试验中，$X$ 表示事件 $A$ 出现的次数，则
+  在 #hl[$n$ 重伯努利试验]中，$X$ 表示事件 $A$ 出现的次数，则
   $ P(X=k) = C_n^k p^k (1-p)^(n-k), quad k=0,1,dots,n. $
   称 $X$ 服从参数为 $n,p$ 的#strong[二项分布]，记 $X ~ B(n,p)$。
 ]
@@ -180,7 +202,7 @@
 ]
 
 #thm("泊松定理（二项分布的泊松近似）")[
-  设 $lambda>0$，$n p_n=lambda$（或 $n p_n -> lambda$）。当 $n$ 很大、$p$ 很小时，
+  设 $lambda>0$，$n p_n=lambda$（或 $n p_n -> lambda$）。#hl[当 $n$ 很大、$p$ 很小时]，
   $ P(X=k) = C_n^k p_n^k (1-p_n)^(n-k) -> frac(lambda^k, k!) "e"^(-lambda), quad n->oo. $
   即 $B(n,p) approx P(n p)$（$n$ 大、$p$ 小）。
 ]
@@ -285,6 +307,12 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
   + 等首次成功 $->$ 几何分布；等第 $r$ 次成功 $->$ 帕斯卡分布。
 ]
 
+#insight("密度不是概率，而是“概率的密度”")[
+  $f(x)$ 本身可以大于 1，真正有意义的是 $f(x) dif x approx P(x<X<=x+dif x)$。
+  因此：求概率#key[必须积分]；密度不唯一（改有限个点的值不影响分布）；$P(X=x)=0$ 但事件并非不可能。
+  连续型与离散型的本质区别：#key[离散用求和，连续用积分]。
+]
+
 == 连续型随机变量
 
 #defn("连续型随机变量与密度函数")[
@@ -303,15 +331,9 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #note("密度的直观意义")[
-  $f(x)$ 不是概率，而是“概率密度”：$P(x<X<=x+dif x) approx f(x) dif x$。
+  #key[$f(x)$ 不是概率]，而是“概率密度”：$P(x<X<=x+dif x) approx f(x) dif x$。
   因此 $f(x)$ 可以大于 1（只要区间足够短），但 $integral f=1$ 保证总概率为 1。
   连续型随机变量取任一固定值的概率为 0，但这不意味着该值不可能发生——它只是“几乎不可能”。
-]
-
-#insight("密度不是概率，而是“概率的密度”")[
-  $f(x)$ 本身可以大于 1，真正有意义的是 $f(x) dif x approx P(x<X<=x+dif x)$。
-  因此：求概率#strong[必须积分]；密度不唯一（改有限个点的值不影响分布）；$P(X=x)=0$ 但事件并非不可能。
-  连续型与离散型的本质区别：离散用#strong[求和]，连续用#strong[积分]。
 ]
 
 #defn("均匀分布")[
@@ -406,7 +428,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #note("3σ 原则与经验法则")[
-  “$3sigma$ 原则”：正态变量几乎必然落在 $(mu-3sigma,mu+3sigma)$ 内，超出者可视为异常。
+  #key[“$3sigma$ 原则”]：#hl[正态变量几乎必然落在] $(mu-3sigma,mu+3sigma)$ 内，超出者可视为异常。
   对一组数据 ${x_1,dots,x_n}$，若近似正态，则
   $overline(x) +- s$ 约含 68% 数据，$overline(x) +- 2s$ 约含 95%，$overline(x) +- 3s$ 约含 99.7%。
 ]
@@ -442,6 +464,14 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
   其分布函数为
   $ F_Y(y) = cases(0 & quad y<0, 1-"e"^(-lambda y) & quad 0<=y<42, 1 & quad y>=42). $
   这类分布称为#strong[混合型分布]。它提醒我们：离散 / 连续二分并不覆盖所有随机变量。
+]
+
+#method("求 Y=g(X) 分布的三条路")[
+  + #strong[离散型]：列表——把 $x_i$ 映射为 $g(x_i)$，相同 $y$ 的概率相加。
+  + #strong[连续型，单调]：公式 $f_Y(y)=f_X(g^(-1)(y)) abs((dif g^(-1)(y))/(dif y))$，或先求 $F_Y$ 再求导。
+  + #strong[连续型，非单调]：分布函数法最稳；微分法要#key[解方程 $g(x)=y$ 的全部根并求和]：
+    $ f_Y(y)=sum_j f_X(x_j(y)) abs((dif x_j(y))/(dif y)). $
+  #strong[检查]：$integral f_Y(y) dif y=1$，且 $f_Y(y)>=0$。
 ]
 
 == 随机变量函数的分布
@@ -541,7 +571,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
   这正是 $Gamma(1/2,1/2)=chi^2(1)$ 的密度。
 ]
 
-#example("非单调变换：$Y=sin X$")[
+#example("非单调变换：Y=sin X")[
   设 $X$ 的密度为 $f_X(x)=2x/pi^2$（$0<x<pi$），定义 $Y=sin X$，求 $Y$ 的密度。
 
   #strong[解] 当 $y in (0,1)$ 时，方程 $sin x=y$ 在 $(0,pi)$ 内有两个根
@@ -556,6 +586,13 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
   + 写出 $F_Y(y)=P(g(X)<=y)$，把 ${g(X)<=y}$ 化为关于 $X$ 的区间 / 集合；
   + 用 $X$ 的密度积分求 $F_Y(y)$；
   + 对 $y$ 求导得 $f_Y(y)$（在不可导点可任意规定密度值）。
+]
+
+#method("算期望的三条路（按优先级）")[
+  + #strong[直接用性质]：线性性 $op("E")(sum a_i X_i)=sum a_i op("E")X_i$（#key[不需要独立]）、$op("E")(a X+b)=a op("E")X+b$。
+  + #strong[用 LOTUS]：$op("E") g(X)=sum g(x_k)p_k$ 或 $integral g(x)f(x) dif x$，不必先求 $Y=g(X)$ 的分布。
+  + #strong[回到定义]：只有前两条都失效时才用定义；先检查绝对收敛（期望是否存在）。
+  #strong[决策顺序]：性质 > LOTUS > 定义。看到“和”先拆成指示变量；看到“平方 / 乘积”先展开。
 ]
 
 == 数学期望
@@ -583,7 +620,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #note("期望的直观意义")[
-  期望是“以概率为权的加权平均”，是随机变量取值的#strong[中心位置]。
+  #hl[期望是“以概率为权的加权平均”]，是随机变量取值的#strong[中心位置]。
   物理上，若把单位质量按密度 $f$ 分布在数轴上，$E X$ 就是重心。
 ]
 
@@ -604,10 +641,10 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
     $ op("E")(g(X)) = sum_k g(x_k) p_k; $
   + 若 $X$ 连续，密度为 $f_X$，则
     $ op("E")(g(X)) = integral_(-oo)^(+oo) g(x) f_X(x) dif x. $
-  只需 $g(X)$ 的期望存在，不必先求 $Y$ 的分布。
+  #key[只需 $g(X)$ 的期望存在，不必先求 $Y$ 的分布]。
 ]
 
-#example("二项分布的 $E[X(X-1)]$")[
+#example("二项分布的 E[X(X−1)]")[
   设 $X ~ B(n,p)$，求 $E[X(X-1)]$。
 
   #strong[解] 直接用 LOTUS：
@@ -637,7 +674,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 #thm("数学期望的性质")[
   + $E(C)=C$（$C$ 为常数）；
   + $E(a X+b)=a E(X)+b$；
-  + #strong[线性性]：$E(X+Y)=E(X)+E(Y)$，推广 $E(sum_i a_i X_i)=sum_i a_i E(X_i)$（无需独立）；
+  + #strong[线性性]：$E(X+Y)=E(X)+E(Y)$，推广 $E(sum_i a_i X_i)=sum_i a_i E(X_i)$ #key[（无需独立）]；
   + #strong[单调性]：若 $X<=Y$，则 $E X<=E Y$；
   + $|E X|<=E|X|$；
   + 若 $X,Y$ 独立，则 $E(X Y)=E X E Y$，推广到有限个独立变量之积；
@@ -752,6 +789,13 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
   $ E X = frac(k,p), quad op("Var")(X) = frac(k(1-p), p^2). $
 ]
 
+#method("方差计算与比较")[
+  + #strong[公式优先]：#hl[$op("Var")(X)=op("E")(X^2)-(op("E")X)^2$]；先算 $op("E")(X^2)$ 再减。
+  + #strong[性质化简]：$op("Var")(a X+b)=a^2 op("Var")(X)$；独立时 $op("Var")(sum X_i)=sum op("Var")(X_i)$。
+  + #strong[比较稳定性]：期望相同看方差；方差越小越集中。
+  + #strong[理论估计]：Chebyshev $P(|X-op("E")X|>=epsilon)<=op("Var")(X)/epsilon^2$。
+]
+
 == 方差
 
 #defn("方差与标准差")[
@@ -827,7 +871,7 @@ $ E(X-C)^2 &= E[(X-E X)+(E X-C)]^2 \
 $ op("Var")(X) = integral_(-oo)^(+oo) (x-E X)^2 f(x) dif x >= integral_({|x-E X|>=epsilon}) (x-E X)^2 f(x) dif x >= epsilon^2 P(|X-E X|>=epsilon). $
 
 #note("Chebyshev 不等式的用途")[
-  它不依赖具体分布，只用到期望和方差，因此适用于任意分布；但界通常较松。
+  #hl[它不依赖具体分布]，只用到期望和方差，因此适用于任意分布；但界通常较松。
   例如 $P(|X-mu|>=3sigma)<=1/9 approx 0.111$，而正态分布的实际概率只有约 0.0027。
 ]
 
@@ -881,6 +925,13 @@ $ op("Var")(X) = integral_(-oo)^(+oo) (x-E X)^2 f(x) dif x >= integral_({|x-E X|
   [$N(0,1)$], [0], [0],
   [$"Exp"(lambda)$], [2], [6],
 )
+
+#extend("本章到后续")[
+  + #strong[正态 → 中心极限定理]：大量独立因素叠加近似正态，是第四章 CLT 的核心；也是 t / $chi^2$ / F 分布的基础。
+  + #strong[指数 / Gamma → 泊松过程]：第 $k$ 个事件等待时间服从 $Gamma(k,lambda)$，是排队论、可靠性、生存分析的起点。
+  + #strong[期望 / 方差 → 统计推断]：样本均值、样本方差、置信区间、假设检验都在算这两个量。
+  + #strong[厚尾分布]：Pareto 等厚尾分布提醒“方差不存在”时正态近似失效，金融风险中尤重要。
+]
 
 == 本章方法总结
 
