@@ -3,7 +3,7 @@
 //  编译：typst compile main.typ
 // ============================================================
 
-#set document(title: "工科概率论与数理统计（A）前三章复习笔记", author: "wolllf (GitHub: Ariestar)")
+#set document(title: "工科概率论与数理统计（A）前三章复习笔记", author: "wolllf (https://github.com/Ariestar)")
 #set page(
   paper: "a4",
   margin: (x: 2.05cm, y: 2.35cm),
@@ -80,7 +80,7 @@
   #align(center)[
     #text(size: 10.5pt, fill: rgb("#7A8699"))[2026 年 12 月]
     #v(0.4em)
-    #text(size: 10pt, fill: rgb("#7A8699"))[整理：wolllf  ·  GitHub 用户：Ariestar]
+    #text(size: 10pt, fill: rgb("#7A8699"))[整理：wolllf  ·  GitHub：#link("https://github.com/Ariestar")[github.com/Ariestar]]
   ]
 ]
 
@@ -117,6 +117,10 @@
   #lvl("★★★") #strong[必考]：古典 / 几何概型、全概率与贝叶斯、独立性、五大离散分布、四大连续分布、随机变量函数的分布、卷积、二维连续型、协方差与相关系数。
   #lvl("★★") #strong[常考]：概率性质与连续性、泊松定理、Gamma 分布、极值分布、变量变换、条件分布、二元正态。
   #lvl("★") #strong[理解即可]：$sigma$ 代数与 Borel 域、可列可加性、熵 / KL / 互信息。
+]
+
+#note("标注约定")[
+  #hl[黄色高亮]：必背结论 / 关键句；#key[红色加粗]：易错点 / 成立条件；#lvl("★★★")：必考，★★：常考，★：理解即可。
 ]
 
 #method("做题四步")[
