@@ -76,4 +76,6 @@
   width: 100%, above: 0.55em, below: 0.55em, inset: (x: 0.8em, y: 0.45em),
   fill: rgb("#F7F9FC"), stroke: (top: 0.4pt + rgb("#C9D3E0"), bottom: 0.4pt + rgb("#C9D3E0")),
 )[#body]
-
+#let hl(body) = highlight(fill: rgb("#FFE066"), extent: 2pt, body)
+#let key(body) = text(fill: rgb("#C00000"), weight: "bold")[#body]
+#let ul(body) = underline(stroke: 1pt + rgb("#C00000"), body)
