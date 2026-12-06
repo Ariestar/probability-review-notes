@@ -1,6 +1,6 @@
 # 工科概率论与数理统计（A）前三章复习笔记
 
-作者：**wolllf**（GitHub：[@Ariestar](https://github.com/Ariestar)）
+作者：**wolllf** — <https://github.com/Ariestar>
 
 按武汉大学 2026 秋季学期课件整理的前三章复习笔记，共 55 页，Typst 排版。
 
