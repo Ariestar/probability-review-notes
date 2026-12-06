@@ -21,6 +21,11 @@
   fill: rgb("#F4F7FB"), stroke: (left: 3pt + blue), inset: (x: 0.9em, y: 0.5em), radius: (right: 3pt),
 )[#text(weight: "bold", fill: blue)[解]#h(0.5em)#body]
 
+#let drill(title, body) = block(
+  width: 100%, breakable: true, above: 0.45em, below: 0.7em,
+  fill: rgb("#F2F9F4"), stroke: (left: 3pt + green), inset: (x: 0.9em, y: 0.5em), radius: (right: 3pt),
+)[#text(weight: "bold", fill: green, font: ("Microsoft YaHei", "SimHei"))[随堂练｜#title]#h(0.5em)#body]
+
 #align(center)[
   #v(1cm)
   #text(size: 24pt, weight: "bold", fill: navy, font: ("Microsoft YaHei", "SimHei"))[前三章模拟考题]
@@ -90,6 +95,13 @@
   #strong[陷阱]：“随机取”的机制必须明确；会面问题注意绝对值 $|x-y|<=t$；分段区域要拆开积分。
 ]
 
+#drill("古典 + 几何")[
+  (1) 袋中 4 红 3 白，任取 3 球，求恰有 2 红 1 白的概率。
+  (2) 在 $[0,1]$ 上独立均匀取两个数 $x,y$，求 $x+y<=1/2$ 的概率。
+
+  #text(fill: rgb("#7A8699"))[答案：(1) $C_4^2 C_3^1/C_7^3=18/35$；(2) 面积比 $frac(1,2)(1/2)^2=1/8$。]
+]
+
 == 条件概率、全概率、贝叶斯、独立性
 
 #method("先画树，再套公式")[
@@ -113,6 +125,13 @@
   + 分母用全概率公式算 $P(B)$；
   + 分子 $P(A_i)P(B mid A_i)$，相除得后验；
   + 若再做一次检测，把上次后验当新先验（序贯更新）。
+]
+
+#drill("条件概率与贝叶斯")[
+  两台机器产量分别占 60%、40%，次品率分别 3%、5%。任取一件产品。
+  (1) 求它是次品的概率；(2) 已知是次品，求它来自第一台机器的概率。
+
+  #text(fill: rgb("#7A8699"))[答案：(1) $0.6 times 0.03+0.4 times 0.05=0.038$；(2) $0.018/0.038=9/19$。]
 ]
 
 == 一维随机变量与分布
@@ -146,6 +165,13 @@
   [测量误差 / 独立因素叠加], [正态 $N(mu,sigma^2)$],
 )
 
+#drill("一维连续型")[
+  设 $X$ 的密度为 $f(x)=c x^2$（$0<x<1$）。
+  (1) 求 $c$；(2) 求 $P(X<1/2)$；(3) 求 $op("E")X$ 与 $op("Var")(X)$。
+
+  #text(fill: rgb("#7A8699"))[答案：(1) $c=3$；(2) $1/8$；(3) $op("E")X=3/4$，$op("E")X^2=3/5$，$op("Var")(X)=3/80$。]
+]
+
 == 随机变量函数的分布
 
 #method("四条路线，按题选路")[
@@ -160,6 +186,12 @@
   + 是否漏掉非单调的第二个根？
   + 雅可比是否取了绝对值？
   + 求出的密度积分是否为 1、是否非负？
+]
+
+#drill("函数分布")[
+  设 $X ~ U(0,1)$，求 $Y=-ln X$ 的密度。
+
+  #text(fill: rgb("#7A8699"))[答案：$Y ~ "Exp"(1)$，$f_Y(y)="e"^(-y)$（$y>0$）。也可用 $F_Y(y)=1-"e"^(-y)$ 求导。]
 ]
 
 == 二维随机向量
@@ -188,6 +220,12 @@
   + 变换时雅可比方向写反。
 ]
 
+#drill("二维联合与条件")[
+  设 $(X,Y)$ 的密度为 $f(x,y)=2$（$0<y<x<1$）。求 $f_(Y|X)(y|x)$ 与 $op("E")(Y mid X=x)$。
+
+  #text(fill: rgb("#7A8699"))[答案：$f_X(x)=2x$，故 $f_(Y|X)(y|x)=1/x$（$0<y<x$）；$op("E")(Y mid X=x)=x/2$。]
+]
+
 == 二维函数的分布
 
 #method("和、商、极值、变换：四把工具")[
@@ -202,6 +240,12 @@
   + 反解旧变量；
   + 算雅可比 $J=partial(x)\/partial(y)$，取绝对值；
   + 代公式并写值域，检查积分为 1。
+]
+
+#drill("二维函数的分布")[
+  设 $X,Y$ 独立且都服从 $U(0,1)$，$Z=max(X,Y)$。求 $f_Z(z)$ 与 $op("E")Z$。
+
+  #text(fill: rgb("#7A8699"))[答案：$F_Z(z)=z^2$，$f_Z(z)=2z$（$0<z<1$）；$op("E")Z=2/3$。]
 ]
 
 == 数字特征与相关性
@@ -226,6 +270,12 @@
   + 应用题（库存、保险、排队）先固定一个变量，再对另一个求条件期望。
 ]
 
+#drill("数字特征")[
+  设 $op("Var")(X)=1$，$op("Var")(Y)=4$，$op("Cov")(X,Y)=1$。求 $op("Var")(2X-Y+3)$。
+
+  #text(fill: rgb("#7A8699"))[答案：$4op("Var")X+op("Var")Y-4op("Cov")(X,Y)=4+4-4=4$。]
+]
+
 == 证明题套路
 
 #table(
@@ -241,6 +291,12 @@
   [不等式], [Markov / Chebyshev / Cauchy–Schwarz；构造非负变量],
   [几乎必然为常数], [$op("Var")(X)=0 => P(X=op("E")X)=1$],
 )
+
+#drill("证明题")[
+  设 $P(A)=1$。证明：$A$ 与任意事件 $B$ 独立。
+
+  #text(fill: rgb("#7A8699"))[提示：$P(A B)=P(B)-P(overline(A) B)$，而 $P(overline(A))=0$，故 $P(A B)=P(B)=P(A)P(B)$。]
+]
 
 == 最后 60 秒检查清单
 
