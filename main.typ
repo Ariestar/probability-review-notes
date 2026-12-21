@@ -1,9 +1,9 @@
 // ============================================================
-//  工科概率论与数理统计（A）前三章复习笔记
+//  工科概率论与数理统计（A）六章复习笔记
 //  编译：typst compile main.typ
 // ============================================================
 
-#set document(title: "工科概率论与数理统计（A）前三章复习笔记", author: "wolllf (https://github.com/Ariestar)")
+#set document(title: "工科概率论与数理统计（A）复习笔记", author: "wolllf (https://github.com/Ariestar)")
 #set page(
   paper: "a4",
   margin: (x: 2.05cm, y: 2.35cm),
@@ -13,7 +13,7 @@
     grid(
       columns: (1fr, auto),
       align: (left, right),
-      [工科概率论与数理统计（A）· 前三章复习笔记],
+      [工科概率论与数理统计（A）· 复习笔记],
       [武汉大学 · 2026 秋],
     )
     v(-0.35em)
@@ -57,9 +57,9 @@
     #v(1.2em)
     #line(length: 70%, stroke: 1.5pt + navy)
     #v(1.1em)
-    #text(size: 28pt, weight: "bold", fill: navy, font: ("Microsoft YaHei", "SimHei"))[前三章复习笔记]
+    #text(size: 26pt, weight: "bold", fill: navy, font: ("Microsoft YaHei", "SimHei"))[概率论与数理统计（A）复习笔记]
     #v(0.7em)
-    #text(size: 15pt, fill: blue)[随机事件与概率 · 随机变量及其分布 · 多维随机向量]
+    #text(size: 13pt, fill: blue)[随机事件与概率 · 随机变量及其分布 · 多维随机向量 · 极限定理 · 抽样分布 · 参数估计]
     #v(1.1em)
     #line(length: 70%, stroke: 1.5pt + navy)
   ]
@@ -71,8 +71,8 @@
     )[
       #set par(first-line-indent: 0em)
       #text(size: 10pt)[
-        本笔记按课件（2026 秋季学期，刘妍岩）第一至第三章整理，覆盖全部定义、定理、证明思路、例题与结论。
-        章节编号按知识逻辑重排，与课件小节并非一一对应；每节末附“考点 / 易错”，书末附常见分布总表与公式速查。
+        本笔记按课件（2026 秋季学期，刘妍岩）第一至第六章整理，覆盖全部定义、定理、证明思路、例题与结论。
+        章节编号按知识逻辑重排，与课件小节并非一一对应；每章附重点分级、方法模板、理解与扩展，书末附分布 / 区间估计总表与公式速查。
       ]
     ]
   ]
@@ -91,32 +91,40 @@
 
 #pagebreak()
 #block(above: 1em, below: 1em)[
-  #text(size: 20pt, weight: "bold", fill: navy, font: ("Microsoft YaHei", "SimHei"))[总览：三章一张图]
+  #text(size: 20pt, weight: "bold", fill: navy, font: ("Microsoft YaHei", "SimHei"))[总览：六章一张图]
   #v(0.3em)
   #line(length: 100%, stroke: 1.2pt + navy)
 ]
 
 #table(
-  columns: (0.9fr, 1.1fr, 1.5fr, 1.9fr),
+  columns: (0.75fr, 1.0fr, 1.75fr, 1.75fr),
   align: (left, left, left, left),
   stroke: 0.5pt + rgb("#C9D3E0"),
   fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
   table.header([层次], [对象], [描述工具], [核心问题]),
-  [概率空间], [$Omega, cal(F), P$], [公理、古典 / 几何概型], [事件发生的概率、条件概率、独立性],
+  [概率空间], [$Omega, cal(F), P$], [公理、古典 / 几何概型], [事件概率、条件概率、独立性],
   [一维], [$X$], [分布函数 $F$；分布律 $p_k$；密度 $f$], [分布、函数的分布、期望与方差],
-  [多维], [$(X,Y)$], [联合 / 边缘 / 条件分布], [相依结构、和的分布、协方差与相关系数],
+  [多维], [$(X,Y)$], [联合 / 边缘 / 条件分布], [相依结构、卷积、协方差与相关系数],
+  [极限理论], [$X_n, overline(X)_n$], [依概率 / 依分布收敛、Chebyshev、CLT], [频率稳定性、样本均值的渐近分布],
+  [数理统计], [样本 $X_1,dots,X_n$], [统计量、三大分布、抽样定理], [用样本推断总体],
+  [参数估计], [$hat(theta), [hat(theta)_1,hat(theta)_2]$], [矩估计、MLE、C-R、枢轴量], [估计参数并给出置信区间],
 )
 
-#method("三条主线（所有题都挂在上面）")[
-  + #strong[分布链]：$F(x) -> p_k$（离散）或 $f(x)$（连续）；再往后是“函数的分布”（离散列表 / 连续 CDF / 微分法 / 卷积 / 变换）。
+#method("六章主线（所有题都挂在上面）")[
+  + #strong[分布链]：$F(x) -> p_k$（离散）或 $f(x)$（连续）；再往后是函数的分布（列表 / CDF / 微分 / 卷积 / 变换）。
   + #strong[数字特征链]：$op("E") -> op("Var") -> op("Cov") -> rho$；核心工具是线性性、独立乘积、方差分解。
   + #strong[条件链]：$P(B mid A) ->$ 乘法公式 $->$ 全概率 $->$ 贝叶斯 $->$ 条件分布 / 条件期望。
+  + #strong[极限链]：大数定律 $->$ 中心极限定理 $->$ 统计量的渐近分布；回答“频率为什么稳定、误差近似什么形状”。
+  + #strong[抽样链]：正态总体样本 $->$ $overline(X),S^2$ $->$ $chi^2,t,F$ 分布 $->$ 抽样定理。
+  + #strong[估计链]：矩估计 / MLE $->$ 无偏 / 有效 / 相合 / MSE $->$ C-R 下界 $->$ 枢轴量区间估计。
 ]
 
 #exam("重点分级说明")[
-  #lvl("★★★") #strong[必考]：古典 / 几何概型、全概率与贝叶斯、独立性、五大离散分布、四大连续分布、随机变量函数的分布、卷积、二维连续型、协方差与相关系数。
-  #lvl("★★") #strong[常考]：概率性质与连续性、泊松定理、Gamma 分布、极值分布、变量变换、条件分布、二元正态。
-  #lvl("★") #strong[理解即可]：$sigma$ 代数与 Borel 域、可列可加性、熵 / KL / 互信息。
+  #lvl("★★★") #strong[必考]：古典 / 几何概型、全概率与贝叶斯、独立性、五大离散分布、四大连续分布、随机变量函数的分布、卷积、二维连续型、协方差与相关系数；
+  大数定律、中心极限定理、二项正态逼近、三大抽样分布、正态总体抽样定理、矩估计、极大似然估计、C-R 不等式、单 / 双总体区间估计。
+  #lvl("★★") #strong[常考]：概率性质与连续性、泊松定理、Gamma 分布、极值分布、变量变换、条件分布、二元正态；
+  三种收敛关系、Lyapunov / Lindeberg 条件、经验分布函数、次序统计量、渐近正态性、UMVUE、非正态大样本区间。
+  #lvl("★") #strong[理解即可]：$sigma$ 代数与 Borel 域、可列可加性、熵 / KL / 互信息、Newton–Raphson 迭代。
 ]
 
 #note("标注约定")[
@@ -133,4 +141,7 @@
 #include "ch1.typ"
 #include "ch2.typ"
 #include "ch3.typ"
+#include "ch4.typ"
+#include "ch5.typ"
+#include "ch6.typ"
 #include "appendix.typ"

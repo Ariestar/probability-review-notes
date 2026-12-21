@@ -54,6 +54,61 @@
   卡方（正态平方和）、Weibull（寿命 / 可靠性）、对数正态（股价 / 收入等右偏正值）、Rayleigh（二维正态的模长）。
 ]
 
+
+== 统计三大分布与抽样分布总表
+
+#block(inset: 0em, breakable: true)[
+  #set text(size: 8.3pt)
+  #table(
+    columns: (0.65fr, 2.0fr, 1.35fr, 1.75fr),
+    align: (left, left, center, left),
+    stroke: 0.4pt + rgb("#C9D3E0"),
+    fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
+    table.header([分布], [构造（独立）], [期望 / 方差], [上分位数与性质]),
+    [$chi^2(n)$], [$sum_(i=1)^n Z_i^2$，$Z_i$ iid $N(0,1)$；$Gamma(n\/2,1\/2)$], [$n$ ; $2n$], [$P(chi^2>chi^2_alpha(n))=alpha$；可加；不对称],
+    [$t(n)$], [$Z \/ sqrt(Y\/n)$，$Z~N(0,1)$ 与 $Y~chi^2(n)$ 独立], [$0$ ($n>1$) ; $n\/(n-2)$ ($n>2$)], [$P(T>t_alpha(n))=alpha$；$t_(1-alpha)=-t_alpha$；$T^2~F(1,n)$],
+    [$F(m,n)$], [$frac(X\/m,Y\/n)$，$X~chi^2(m)$、$Y~chi^2(n)$ 独立], [$n\/(n-2)$ ($n>2$), 方差见正文], [$P(F>f_alpha(m,n))=alpha$；$1\/F~F(n,m)$；$f_(m,n)(1-alpha)=1\/f_(n,m)(alpha)$],
+  )
+]
+
+#block(inset: 0em, breakable: true)[
+  #set text(size: 8.3pt)
+  #table(
+    columns: (1.3fr, 1.55fr, 0.95fr, 1.6fr),
+    align: (left, left, center, left),
+    stroke: 0.4pt + rgb("#C9D3E0"),
+    fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
+    table.header([条件], [统计量], [分布], [备注]),
+    [$X~N(mu,sigma^2)$], [$overline(X)$], [$N(mu,sigma^2\/n)$], [标准化 $frac(overline(X)-mu,sigma\/sqrt(n))~N(0,1)$],
+    [$X~N(mu,sigma^2)$], [$frac((n-1)S^2,sigma^2)$], [$chi^2(n-1)$], [$overline(X)$ 与 $S^2$ 独立],
+    [$X~N(mu,sigma^2)$], [$frac(overline(X)-mu,S\/sqrt(n))$], [$t(n-1)$], [$sigma$ 未知时用],
+    [两正态总体], [$frac(S_1^2\/sigma_1^2,S_2^2\/sigma_2^2)$], [$F(n_1-1,n_2-1)$], [方差比的枢轴量],
+    [两正态等方差], [$frac(overline(X)-overline(Y)-(mu_1-mu_2),S_w sqrt(1\/n_1+1\/n_2))$], [$t(n_1+n_2-2)$], [$S_w^2=frac((n_1-1)S_1^2+(n_2-1)S_2^2,n_1+n_2-2)$],
+  )
+]
+
+== 区间估计总表
+
+#block(inset: 0em, breakable: true)[
+  #set text(size: 8.2pt)
+  #table(
+    columns: (1.35fr, 1.45fr, 2.65fr),
+    align: (left, left, left),
+    stroke: 0.4pt + rgb("#C9D3E0"),
+    fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
+    table.header([场景], [枢轴量], [置信水平 $1-alpha$ 的区间]),
+    [单正态 $mu$，$sigma$ 已知], [$frac(overline(X)-mu,sigma\/sqrt(n))~N(0,1)$], [$overline(X) +- u_(alpha\/2) sigma\/sqrt(n)$],
+    [单正态 $mu$，$sigma$ 未知], [$frac(overline(X)-mu,S\/sqrt(n))~t(n-1)$], [$overline(X) +- t_(alpha\/2)(n-1) S\/sqrt(n)$],
+    [单正态 $sigma^2$，$mu$ 未知], [$frac((n-1)S^2,sigma^2)~chi^2(n-1)$], [$[frac((n-1)S^2,chi^2_(alpha\/2)(n-1)), frac((n-1)S^2,chi^2_(1-alpha\/2)(n-1))]$],
+    [单正态 $sigma^2$，$mu$ 已知], [$frac(n hat(sigma)^2,sigma^2)~chi^2(n)$], [$[frac(n hat(sigma)^2,chi^2_(alpha\/2)(n)), frac(n hat(sigma)^2,chi^2_(1-alpha\/2)(n))]$],
+    [两正态 $mu_1-mu_2$，方差已知], [$U~N(0,1)$], [$overline(X)-overline(Y) +- u_(alpha\/2)sqrt(sigma_1^2\/n_1+sigma_2^2\/n_2)$],
+    [两正态 $mu_1-mu_2$，方差未知相等], [$T~t(n_1+n_2-2)$], [$overline(X)-overline(Y) +- t_(alpha\/2)(n_1+n_2-2) S_w sqrt(1\/n_1+1\/n_2)$],
+    [两正态 $mu_1-mu_2$，$sigma_1^2\/sigma_2^2=b^2$], [$T~t(n_1+n_2-2)$], [$overline(X)-overline(Y) +- t_(alpha\/2) S_b sqrt(b^2\/n_1+1\/n_2)$],
+    [两正态方差比 $sigma_1^2\/sigma_2^2$], [$F(n_1-1,n_2-1)$], [$[frac(S_1^2\/S_2^2,f_(alpha\/2)(n_1-1,n_2-1)), frac(S_1^2\/S_2^2,f_(1-alpha\/2)(n_1-1,n_2-1))]$],
+    [非正态 $mu$，$n$ 大], [$frac(overline(X)-mu,S\/sqrt(n)) approx N(0,1)$], [$overline(X) +- z_(alpha\/2) S\/sqrt(n)$],
+  )
+]
+
 == 课件作业题精选（第九、十周）
 
 作业题的价值在于“把方法用一遍”。下面先给出题号索引，再挑 6 道最能代表题型的题写完整解答；其余题可按索引回到对应小节对照。
@@ -156,10 +211,10 @@
 
 == 考前 30 分钟速记
 
-=== 三章易混概念对照
+=== 六章易混概念对照
 
 #table(
-  columns: (1.1fr, 1.5fr, 1.6fr),
+  columns: (1.1fr, 1.55fr, 1.55fr),
   align: (left, left, left),
   stroke: 0.4pt + rgb("#C9D3E0"),
   fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
@@ -170,6 +225,19 @@
   [边缘 vs 条件], [边缘是“只看一个”，条件是“已知另一个”], [$f_X$ 与 $f_(X|Y)$ 分母不同],
   [不相关 vs 独立], [不相关只无线性关系；独立无任何关系], [二元正态下二者等价],
   [事件概率 vs 概率密度], [$P(A) in [0,1]$；$f(x)$ 可大于 1], [$f$ 必须积分后才得概率],
+  [依概率收敛 vs 依分布收敛], [前者要求差趋于 0；后者只看分布函数], [依概率 ⇒ 依分布；极限为常数时等价],
+  [大数定律 vs 中心极限定理], [LLN 给 $overline(X)_n ->p mu$；CLT 给 $sqrt(n)(overline(X)_n-mu)$ 的分布], [一个管位置，一个管波动形状],
+  [样本方差 $S^2$ vs $B_2$], [$S^2$ 分母 $n-1$ 无偏；$B_2$ 分母 $n$ 有偏], [$B_2=frac(n-1,n)S^2$；矩估计给 $B_2$],
+  [$chi^2,t,F$], [$chi^2$：正态平方和；$t$：正态除以 $sqrt(chi^2\/n)$；$F$：两个 $chi^2$ 之比], [看“零件”识别；注意自由度顺序],
+  [矩估计 vs MLE], [矩估计替换矩；MLE 最大化似然], [矩估计不一定唯一；MLE 可边界 / 不唯一],
+  [无偏 vs 相合], [无偏看期望；相合看 $n->oo$ 依概率收敛], [无偏不一定相合（如 $X_1$）；相合不一定无偏],
+  [UMVUE vs 有效估计], [有效估计达到 C-R 下界；UMVUE 是所有无偏中方差最小], [有效 ⇒ UMVUE，反之不一定],
+  [C-R 下界 vs 真实方差], [下界未必能达到], [$S^2$：$op("Var")=2sigma^4\/(n-1)>2sigma^4\/n$],
+  [置信水平 vs 置信区间], [置信水平是覆盖概率；置信区间是随机区间], [$theta$ 固定、区间随机；不能说 $P(theta in [a,b])=0.95$],
+  [$z$ 区间 vs $t$ 区间], [$sigma$ 已知用 $z$；$sigma$ 未知用 $t(n-1)$], [自由度是 $n-1$，别写成 $n$],
+  [单侧 vs 双侧分位数], [单侧 95% 用 $z_(0.05)$；双侧 95% 用 $z_(0.025)$], [双侧 90% 也用 $z_(0.05)$],
+  [统计量 vs 枢轴量], [统计量不含未知参数；枢轴量含参数但分布已知], [枢轴量用来反解参数],
+  [估计量 vs 估计值], [估计量是随机变量；估计值是观测后的数], [$hat(theta)(bold(X))$ vs $hat(theta)(bold(x))$],
 )
 
 === 必背公式卡
@@ -188,6 +256,15 @@
   + $op("Var")(X)=op("E")(X^2)-(op("E")X)^2$；$op("Var")(a X+b)=a^2op("Var")(X)$。
   + $op("Cov")(X,Y)=op("E")(X Y)-op("E")X op("E")Y$；$rho=op("Cov")/(sigma_X sigma_Y)$，$|rho|<=1$。
   + 二元正态条件：$X mid Y=y ~ N(mu_1+rho frac(sigma_1,sigma_2)(y-mu_2), sigma_1^2(1-rho^2))$。
+  + 大数定律：$overline(X)_n ->p mu$；Chebyshev 证明核心 $op("Var")overline(X)=sigma^2\/n$。
+  + 中心极限定理：$frac(S_n-n mu,sqrt(n)sigma) ->d N(0,1)$；二项加 $±0.5$ 连续性修正。
+  + 三大分布：$sum Z_i^2~chi^2(n)$；$frac(Z,sqrt(Y\/n))~t(n)$；$frac(X\/m,Y\/n)~F(m,n)$。
+  + 抽样定理：$overline(X)~N(mu,sigma^2\/n)$；$frac((n-1)S^2,sigma^2)~chi^2(n-1)$；$overline(X) perp S^2$。
+  + 评价估计：$op("E")hat(theta)=theta$（无偏）；$op("MSE")=op("Var")+op("Bias")^2$；$hat(theta)->p theta$（相合）。
+  + $op("MSE")$、Fisher 信息：$I(theta)=op("E")[(partial ln f\/partial theta)^2]=-op("E")[partial^2 ln f\/partial theta^2]$。
+  + C-R 下界：$op("Var")T >= [g'(theta)]^2\/[n I(theta)]$；有效估计达到下界。
+  + 均值区间：$overline(X)+-u_(alpha\/2)sigma\/sqrt(n)$（已知）；$overline(X)+-t_(alpha\/2)(n-1)S\/sqrt(n)$（未知）。
+  + 方差区间：$[frac((n-1)S^2,chi^2_(alpha\/2)(n-1)), frac((n-1)S^2,chi^2_(1-alpha\/2)(n-1))]$。
 ]
 
 === 看到题，先问三句话
@@ -203,6 +280,9 @@
   [要求“和 / 商 / 极值 / 函数”？], [卷积 / 商公式 / 极值公式 / 变换法], [先求分布再算数字特征],
   [知道结果反推原因？], [贝叶斯], [全概率或条件概率],
   [两个变量是否独立？], [联合 = 边缘乘积；卷积可用], [必须用联合密度 / 条件分布],
+  [是固定有限 $n$ 还是 $n->oo$？], [极限定理：LLN / CLT；区间估计用分位数], [有限样本：直接求分布 / 期望],
+  [总体分布已知吗？参数是否已知？], [参数估计 / 区间估计；选 $z$ 或 $t$ / $chi^2$ / $F$], [非参数：经验分布或大样本近似],
+  [要“点估计”还是“区间估计”？], [点估计：矩估计 / MLE；区间：枢轴量], [评价好坏：无偏 / 有效 / 相合 / MSE],
 )
 
 == 公式速查
@@ -258,6 +338,42 @@
   + 全期望：$op("E")X=op("E")[op("E")(X mid Y)]$。
 ]
 
+
+=== 极限定理与抽样分布
+
+#block(fill: rgb("#F7F9FC"), stroke: 0.5pt + rgb("#C9D3E0"), inset: 1em, radius: 3pt)[
+  #set par(first-line-indent: 0em)
+  + 依概率：$forall epsilon>0, P(|X_n-X|>=epsilon)->0$；依分布：$F_n(x)->F(x)$（连续点）；几乎处处：$P(lim X_n=X)=1$。
+  + 收敛关系：几乎处处 ⇒ 依概率 ⇒ 依分布；依分布 + 极限为常数 ⇔ 依概率。
+  + Chebyshev：$P(|X-op("E")X|>=epsilon) <= op("Var")X\/epsilon^2$。
+  + Chebyshev LLN：iid，$op("E")X=mu$，$op("Var")X=sigma^2$，则 $overline(X)_n ->p mu$。
+  + Khinchin LLN：iid，$op("E")|X|<oo$，则 $overline(X)_n ->p mu$。
+  + Levy–Lindberg CLT：iid，$op("E")X=mu$，$op("Var")X=sigma^2$，则 $sqrt(n)(overline(X)_n-mu)\/sigma ->d N(0,1)$。
+  + 二项正态逼近：$S_n~B(n,p)$，$n p,n q>=5$ 时 $S_n approx N(n p,n p q)$，离散概率加 $±0.5$ 修正。
+  + 样本统计量：$overline(X)=frac(1,n)sum X_i$；$S^2=frac(1,n-1)sum(X_i-overline(X))^2$；$A_k=frac(1,n)sum X_i^k$；$B_k=frac(1,n)sum(X_i-overline(X))^k$。
+  + $chi^2(n)$：$op("E")=n$，$op("Var")=2n$；$t(n)$：$op("E")=0$（$n>1$），$op("Var")=n\/(n-2)$（$n>2$）；$F(m,n)$：$op("E")=n\/(n-2)$（$n>2$）。
+  + 正态抽样定理：$overline(X)~N(mu,sigma^2\/n)$；$frac((n-1)S^2,sigma^2)~chi^2(n-1)$；$overline(X)$ 与 $S^2$ 独立。
+  + 两样本：$frac(S_1^2\/sigma_1^2,S_2^2\/sigma_2^2)~F(n_1-1,n_2-1)$；等方差合并 $t(n_1+n_2-2)$。
+]
+
+=== 参数估计与区间估计
+
+#block(fill: rgb("#F7F9FC"), stroke: 0.5pt + rgb("#C9D3E0"), inset: 1em, radius: 3pt)[
+  #set par(first-line-indent: 0em)
+  + 无偏：$op("E")hat(theta)=theta$；渐近无偏：$lim op("E")hat(theta)=theta$。
+  + 相合：$hat(theta)->p theta$；充分条件：偏差 $->0$ 且方差 $->0$。
+  + $op("MSE")(hat(theta))=op("Var")(hat(theta))+[op("Bias")(hat(theta))]^2$。
+  + 矩估计：$A_k ->p op("E")X^k$；用样本矩替换总体矩；$hat(mu)=overline(X)$，$hat(sigma)^2=frac(1,n)sum(X_i-overline(X))^2$。
+  + MLE：$L(theta)=product f(x_i;theta)$，$l(theta)=ln L$，$dot(l)(theta)=0$；不变性 $hat(g(theta))=g(hat(theta))$。
+  + Fisher 信息：$I(theta)=op("E")[(partial ln f\/partial theta)^2]=-op("E")[partial^2 ln f\/partial theta^2]$；样本信息 $n I(theta)$。
+  + C-R：$op("Var")T >= [g'(theta)]^2\/[n I(theta)]$；有效估计达到下界；有效 ⇒ UMVUE，反之不一定。
+  + 单正态 $mu$：$overline(X)+-u_(alpha\/2)sigma\/sqrt(n)$（$sigma$ 已知）；$overline(X)+-t_(alpha\/2)(n-1)S\/sqrt(n)$（$sigma$ 未知）。
+  + 单正态 $sigma^2$：$[frac((n-1)S^2,chi^2_(alpha\/2)(n-1)), frac((n-1)S^2,chi^2_(1-alpha\/2)(n-1))]$（$mu$ 未知）。
+  + 两正态均值差：等方差 $overline(X)-overline(Y)+-t_(alpha\/2)(n_1+n_2-2)S_w sqrt(1\/n_1+1\/n_2)$。
+  + 方差比：$[frac(S_1^2\/S_2^2,f_(alpha\/2)), frac(S_1^2\/S_2^2,f_(1-alpha\/2))]$，自由度 $(n_1-1,n_2-1)$。
+  + 非正态大样本：$overline(X)+-z_(alpha\/2)S\/sqrt(n)$（$n$ 大）。
+]
+
 == 高频易错点清单
 
 #block(fill: rgb("#FBF0EE"), stroke: 0.5pt + rgb("#E3B5AE"), inset: 1em, radius: 3pt)[
@@ -285,16 +401,37 @@
   + #strong[条件密度]：$f_(X|Y)=f/f_Y$，分母是边缘密度不是联合密度。
   + #strong[条件期望]：$op("E")(X mid Y)$ 是随机变量，$op("E")(X mid Y=y)$ 是数；两者不要混。
   + #strong[分位数]：$F(q_alpha)=alpha$；离散型要用广义逆，不能直接解方程。
+  + #strong[依分布 vs 依概率]：$X_n ->d X$ 不推出 $X_n-X ->p 0$；只有极限为常数时二者等价。
+  + #strong[CLT 标准化]：别漏 $sqrt(n)$；二项分布标准差是 $sqrt(n p q)$，不是 $n p q$。
+  + #strong[连续性修正]：$P(S_n>=k)$ 用 $k-0.5$，$P(S_n<=k)$ 用 $k+0.5$；不要写反。
+  + #strong[大数定律条件]：Chebyshev 需二阶矩；Khinchin 只需一阶矩；两者结论都是 $overline(X)_n ->p mu$。
+  + #strong[样本方差]：$S^2$ 分母 $n-1$ 无偏；矩估计 / MLE 的方差估计分母 $n$，有偏但相合。
+  + #strong[$chi^2$ 自由度]：$overline(X)$ 用掉一个自由度，$frac((n-1)S^2,sigma^2)~chi^2(n-1)$；$mu$ 已知时才是 $n$。
+  + #strong[$t$ 分布构造]：分母是 $sqrt(Y\/n)$，$Y~chi^2(n)$；不是 $chi^2$ 本身；$T^2~F(1,n)$。
+  + #strong[$F$ 分布自由度顺序]：$F(m,n)$ 分子自由度在前；$f_(m,n)(1-alpha)=1\/f_(n,m)(alpha)$ 要交换自由度。
+  + #strong[矩估计不唯一]：$E X$ 与参数无关时改用二阶矩；解出的估计要在参数空间内。
+  + #strong[MLE 边界]：均匀分布似然含示性函数，最大值常在边界；不要直接求导出错。
+  + #strong[MLE 不唯一]：$U(theta,theta+1)$ 的 MLE 是一整段区间；$U(0,theta)$ 的 MLE 是最大值。
+  + #strong[无偏 ≠ 相合]：$X_1$ 无偏但不相合；有偏估计（MLE 方差）可能相合且 MSE 更小。
+  + #strong[相合 ≠ 无偏]：$S^2$ 无偏；$B_2$ 有偏但相合；$hat(lambda)=1\/overline(X)$ 有偏但相合。
+  + #strong[C-R 条件]：均匀分布支撑依赖参数，不满足正则条件，不能直接套 C-R。
+  + #strong[C-R 下界不等于 UMVUE 方差]：下界不一定达到（正态方差 $S^2$）；有效 ⇒ UMVUE，反之不一定。
+  + #strong[置信水平解释]：$theta$ 固定、区间随机；不能说“$theta$ 落在该区间概率 95%”。
+  + #strong[$z$ vs $t$]：看 $sigma$ 是否已知，不是看 $n$ 大不大；$sigma$ 未知用 $t(n-1)$（小样本、正态）。
+  + #strong[单双侧分位数]：单侧 95% 用 $z_(0.05)$；双侧 95% 用 $z_(0.025)$；双侧 90% 用 $z_(0.05)$。
+  + #strong[两样本均值差]：只有方差未知但相等才合并 $S_w$；自由度 $n_1+n_2-2$。
+  + #strong[方差比区间]：下限除以较大的 $f_(alpha\/2)$，上限除以较小的 $f_(1-alpha\/2)$。
 ]
 
 == 复习路线建议
 
 #block(fill: rgb("#F0F7F2"), stroke: 0.5pt + rgb("#B7D3C0"), inset: 1em, radius: 3pt)[
   #set par(first-line-indent: 0em)
-  + #strong[第一轮（3 天）]：按本笔记目录通读，重点掌握定义、定理条件与常见分布表；每节做完例题后遮住解答重做。
-  + #strong[第二轮（3 天）]：只做“题型识别”——看到题先判断属于古典 / 几何 / 条件 / 全概率 / 独立性 / 卷积 / 变换 / 协方差，再动手。
-  + #strong[第三轮（2 天）]：刷课件例题与作业题，整理错题；特别关注“边缘 vs 联合”“不相关 vs 独立”“雅可比方向”三类高频错误。
-  + #strong[考前]：背常见分布表与公式速查；闭卷复现：全概率公式、贝叶斯公式、卷积公式、二元正态条件分布、协方差双线性。
+  + #strong[第一轮（4 天）]：按本笔记目录通读六章，重点掌握定义、定理条件、常见分布表与三大抽样分布；每节做完例题后遮住解答重做。
+  + #strong[第二轮（4 天）]：只做“题型识别”——先判断属于古典 / 几何 / 条件 / 全概率 / 独立性 / 卷积 / 变换 / 协方差 / 极限定理 / 抽样分布 / 矩估计 / MLE / C-R / 区间估计，再动手。
+  + #strong[第三轮（3 天）]：刷课件例题与作业题，整理错题；特别关注“边缘 vs 联合”“不相关 vs 独立”“$z$ vs $t$”“C-R 下界与 UMVUE”“置信水平解释”五类高频错误。
+  + #strong[第四轮（2 天）]：做模拟卷（前三章 + 后三章），限时完成并对照评分要点；把公式速查中的公式闭卷默写一遍。
+  + #strong[考前]：背常见分布表、抽样定理、区间估计总表；闭卷复现：全概率、贝叶斯、卷积、二元正态条件、Chebyshev、CLT、三大分布构造、C-R、单 / 双总体区间。
 ]
 
 #align(center)[
