@@ -2,6 +2,14 @@
 
 = 第五章 统计量及抽样分布
 
+#chguide(
+  [从样本到统计量；三大分布与正态总体的抽样定理。],
+  [总体与样本 $->$ 统计量 / 次序统计量 $->$ $chi^2,t,F$ 三大分布 $->$ 单总体 / 两总体抽样定理],
+  [必算：统计量计算、三大分布识别、分位数换算；必证：抽样定理与 $overline(X),S^2$ 独立性；理解：经验分布、Glivenko–Cantelli、UMVUE 铺垫],
+  [第二至四章；正态分布、Gamma 分布、$chi^2$ 分布],
+  [统计量不能含未知参数；三大分布都是标准正态的三种组合],
+)
+
 #block(fill: rgb("#F3F6FA"), stroke: (left: 3pt + navy), inset: 1em, radius: (right: 3pt))[
   #set par(first-line-indent: 0em)
   #text(size: 9.8pt)[
@@ -487,4 +495,12 @@ $ op("Var")(X_i^2) = op("E")X_i^4 - (op("E")X_i^2)^2 = 3-1 = 2. $
   + #hl[F]：$frac(X\/m,Y\/n) ~ F(m,n)$；$1\/F ~ F(n,m)$；$T^2 ~ F(1,n)$；$f_(m,n)(1-alpha)=1\/f_(n,m)(alpha)$。
   + #hl[正态抽样定理]：$overline(X) ~ N(mu,sigma^2\/n)$；$frac((n-1)S^2,sigma^2) ~ chi^2(n-1)$；$overline(X)$ 与 $S^2$ 独立；$frac(overline(X)-mu,S\/sqrt(n)) ~ t(n-1)$。
   + #hl[两样本]：$frac(S_1^2\/sigma_1^2,S_2^2\/sigma_2^2) ~ F(n_1-1,n_2-1)$；等方差时合并 $t(n_1+n_2-2)$。
+]
+
+#selfcheck[
+  + 什么是统计量？$overline(X)$、$S^2$、$overline(X)-mu$（$mu$ 未知）中哪些是统计量？
+  + 设 $X_1,dots,X_n$ iid $N(0,1)$，求 $sum X_i^2$ 的分布、期望与方差。
+  + 正态总体下 $frac(overline(X)-mu,S\/sqrt(n))$ 服从什么分布？前提是什么？
+  + 两正态总体方差比的枢轴量是什么？服从什么分布？
+  + 为什么样本方差 $S^2$ 的分母取 $n-1$ 而不是 $n$？
 ]

@@ -6,7 +6,7 @@
 #set document(title: "工科概率论与数理统计（A）复习笔记", author: "wolllf (https://github.com/Ariestar)")
 #set page(
   paper: "a4",
-  margin: (x: 2.05cm, y: 2.35cm),
+  margin: (x: 1.85cm, y: 2.0cm),
   numbering: "1",
   header: context {
     set text(size: 8pt, fill: rgb("#7A8699"))
@@ -24,11 +24,11 @@
     align(center)[#counter(page).display()]
   },
 )
-#set text(font: ("Times New Roman", "SimSun"), size: 10.5pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "SimSun"), size: 10pt, lang: "zh", region: "cn")
 #set par(
   justify: true,
-  leading: 0.78em,
-  spacing: 1.02em,
+  leading: 0.72em,
+  spacing: 0.88em,
   first-line-indent: (amount: 2em, all: false),
 )
 #set heading(numbering: (..n) => {
@@ -46,6 +46,8 @@
 #show heading.where(level: 2): set text(size: 13pt, weight: "bold", fill: rgb("#1F3864"), font: ("Microsoft YaHei", "SimHei"))
 #show heading.where(level: 3): set text(size: 11pt, weight: "bold", fill: rgb("#2E5C8A"), font: ("Microsoft YaHei", "SimHei"))
 #show outline.entry.where(level: 1): set text(weight: "bold", fill: rgb("#1F3864"))
+#show table: set text(size: 9pt)
+#show table: set par(leading: 0.55em)
 
 #import "template.typ": *
 
@@ -72,7 +74,7 @@
       #set par(first-line-indent: 0em)
       #text(size: 10pt)[
         本笔记按课件（2026 秋季学期，刘妍岩）第一至第七章整理，覆盖全部定义、定理、证明思路、例题与结论。
-        章节编号按知识逻辑重排，与课件小节并非一一对应；每章附重点分级、方法模板、理解与扩展，书末附分布 / 区间估计总表与公式速查。
+        章节编号按知识逻辑重排，与课件小节并非一一对应；每章附导航、重点分级、方法模板、理解与扩展、闭卷自测，书末附分布 / 区间估计 / 假设检验总表与公式速查。配套《习题精讲》与三套模拟卷使用。
       ]
     ]
   ]
@@ -87,6 +89,50 @@
 // ---------- 目录 ----------
 #pagebreak()
 #outline(title: [目 录], depth: 2, indent: auto)
+
+#pagebreak()
+#block(above: 1em, below: 0.8em)[
+  #text(size: 20pt, weight: "bold", fill: navy, font: ("Microsoft YaHei", "SimHei"))[如何使用本笔记：三册分工 × 四条路线]
+  #v(0.25em)
+  #line(length: 100%, stroke: 1.2pt + navy)
+]
+
+#table(
+  columns: (1.15fr, 1.25fr, 2.55fr),
+  align: (left, left, left),
+  stroke: 0.4pt + rgb("#C9D3E0"),
+  fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
+  table.header([册子], [定位], [什么时候用]),
+  [本册 `main.pdf`], [概念机制 + 方法套路 + 代表例题 + 速查], [系统复习、理解“为什么”、查公式 / 总表、看章末速记],
+  [`习题精讲.pdf`], [35 道闭卷自测答案 + 第九 / 十周作业 7 题精讲], [每章读完做自测；作业题不会时按索引查思路],
+  [`模拟考题` 三套], [前三章、后四章、第七章各 A/B 卷与随堂练], [考前限时模拟、按题型套路查漏补缺],
+)
+
+#method("四条复习路线（按剩余时间选）")[
+  + #strong[只剩 15 分钟]：读「总览：七章一张图」→ 每章章末「题型对照 / 考前必背」→ 附录「高频易错点清单」→ 「必背公式卡」。只求唤醒框架与红线，不碰证明。
+  + #strong[有 2 小时]：每章「本章导航」→ 黄高亮结论 → 方法框 → 1 道代表例题；跳过 `扩展` 与大段推导。目标是能说出每章“核心问题 + 三条主线”。
+  + #strong[有半天]：按章通读正文；每读完一章，立刻闭卷做章末「5 题自测」，再对《习题精讲》答案；错题回到对应方法框重做。
+  + #strong[考前 30 分钟]：附录「考前 30 分钟速记」→「公式速查」→「高频易错点清单」；只背黄色高亮和红色条件。
+]
+
+#note("效率最高的读法：先问题，后结论，再推导")[
+  #strong[每节先看三样]：黄色高亮（必背结论）、红色加粗（易错 / 条件）、方法框（看到题怎么做）。
+  然后遮住解答做例题；最后才看证明与扩展。#hl[不要从第一页线性读到最后一页]——先建立“题型 → 方法”的索引，再用例题补齐细节。
+  自测题答不出，不要立刻翻答案：先定位到对应章节的方法框，尝试复述步骤，再看提示。
+]
+
+#method("做题四步（全书通用）")[
+  + #strong[识别模型]：古典 / 几何 / 条件 / 全概率 / 独立性 / 卷积 / 变换 / 极限定理 / 抽样分布 / 矩估计 / MLE / C-R / 区间估计 / 假设检验。
+  + #strong[写清条件]：样本空间、事件、独立性、分布类型、参数范围、单双侧、方差已知还是未知。
+  + #strong[套模板]：见各章“方法”框与章末“题型对照”表；先写公式再代数字。
+  + #strong[验算]：概率和为 1、密度积分为 1、期望 / 方差非负；$z$ / $t$ / $chi^2$ / $F$ 的自由度和分位数方向；检验结论与置信区间是否一致。
+]
+
+#note("页码索引（本版）")[
+  章首：第 1–7 章分别在 p.6 / 20 / 36 / 51 / 60 / 69 / 89；
+  章末闭卷自测：p.19 / 35 / 50 / 59 / 68 / 88 / 101；
+  附录总表从 p.102 开始；公式速查、易错清单与考前速记在附录后半。
+]
 
 
 #pagebreak()

@@ -2,6 +2,14 @@
 
 = 第六章 参数估计
 
+#chguide(
+  [用样本估计未知参数：点估计、评价标准、C-R 下界与区间估计。],
+  [矩估计 / MLE $->$ 无偏 / 有效 / 相合 / MSE $->$ Fisher 信息与 C-R $->$ 枢轴量法 $->$ 单 / 双总体区间],
+  [必算：矩估计、MLE、区间估计；必证：无偏性、相合性、C-R；理解：渐近正态、UMVUE、大样本区间],
+  [第五章抽样定理；求导、积分、极值],
+  [点估计先矩后似然；评价四问；区间估计先找枢轴量再反解],
+)
+
 #block(fill: rgb("#F3F6FA"), stroke: (left: 3pt + navy), inset: 1em, radius: (right: 3pt))[
   #set par(first-line-indent: 0em)
   #text(size: 9.8pt)[
@@ -1025,4 +1033,12 @@ $ overline(Y)=frac(1,n_2)sum Y_j, quad S_2^2=frac(1,n_2-1)sum(Y_j-overline(Y))^2
   + #hl[C-R]：$op("Var")T >= [g'(theta)]^2\/[n I(theta)]$；有效 ⇔ 达到下界；有效 ⇒ UMVUE，反之不一定。
   + #hl[单正态区间]：$mu$：$overline(X)+-u_(alpha\/2)sigma\/sqrt(n)$（已知）或 $overline(X)+-t_(alpha\/2)(n-1)S\/sqrt(n)$（未知）；$sigma^2$：$frac((n-1)S^2,chi^2)$。
   + #hl[两正态区间]：$mu_1-mu_2$：等方差合并 $t$；$sigma_1^2\/sigma_2^2$：$F$ 区间；$S_w^2=frac((n_1-1)S_1^2+(n_2-1)S_2^2,n_1+n_2-2)$。
+]
+
+#selfcheck[
+  + 无偏性与相合性分别是什么？能互相推出吗？
+  + 设 $X_i$ iid $U(0,theta)$，求矩估计与 MLE，并说明 $n>=3$ 时哪个 MSE 更小。
+  + 设 $X_i$ iid $B(1,p)$，求 Fisher 信息与 $p$ 的无偏估计的 C-R 下界。
+  + 正态总体 $sigma$ 未知时，$mu$ 的 95% 置信区间怎么写？
+  + 如何正确解释“95% 置信区间”？为什么不能说 $P(theta in [a,b])=0.95$？
 ]

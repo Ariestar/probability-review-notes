@@ -2,6 +2,14 @@
 
 = 第四章 大数定律与中心极限定理
 
+#chguide(
+  [当 $n -> oo$ 时，样本均值稳定到哪里（LLN），误差的波动是什么形状（CLT）。],
+  [收敛方式 $->$ Chebyshev / Bernoulli / Khinchin 大数定律 $->$ 二项正态逼近 $->$ De Moivre–Laplace / Levy–Lindberg / Lyapunov / Lindeberg],
+  [必算：Chebyshev 估计、CLT 近似、二项连续性修正；必证：Chebyshev 大数定律；理解：Lyapunov / Lindeberg 条件、Monte Carlo],
+  [期望与方差、Chebyshev 不等式、正态分布],
+  [LLN 管位置，CLT 管形状；看到和或均值先标准化，离散概率记得 $±0.5$],
+)
+
 #block(fill: rgb("#F3F6FA"), stroke: (left: 3pt + navy), inset: 1em, radius: (right: 3pt))[
   #set par(first-line-indent: 0em)
   #text(size: 9.8pt)[
@@ -425,4 +433,12 @@ $ op("E")(X_i)=p, quad op("Var")(X_i)=p(1-p). $
   + #hl[Levy–Lindberg CLT]：iid，$op("E")X=mu$，$op("Var")X=sigma^2$，则 $sqrt(n)(overline(X)_n-mu)\/sigma ->d N(0,1)$。
   + #hl[二项正态逼近]：$n p,n q>=5$ 时 $S_n approx N(n p,n p q)$，离散概率加 $±0.5$ 连续性修正。
   + #hl[收敛关系]：a.s. ⇒ 依概率 ⇒ 依分布；依分布 + 极限为常数 ⇔ 依概率。
+]
+
+#selfcheck[
+  + 几乎处处收敛、依概率收敛、依分布收敛三者关系如何？
+  + Chebyshev 大数定律的条件与结论是什么？证明核心是哪一步？
+  + 二项分布 $S_n~B(n,p)$ 用正态逼近 $P(S_n<=k)$ 时，连续性修正如何写？
+  + 设 $X_i$ iid，$op("Var")X_i=9$，$n=100$，用 CLT 近似 $P(|overline(X)-mu|<0.6)$。
+  + 大数定律与中心极限定理分别回答什么问题？为什么说一个管位置、一个管形状？
 ]

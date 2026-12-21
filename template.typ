@@ -79,3 +79,30 @@
 #let hl(body) = highlight(fill: rgb("#FFE066"), extent: 2pt, body)
 #let key(body) = text(fill: rgb("#C00000"), weight: "bold")[#body]
 #let ul(body) = underline(stroke: 1pt + rgb("#C00000"), body)
+
+// ---------- 复习导航组件 ----------
+#let chguide(core, chain, exam, pre, one) = block(
+  width: 100%, breakable: true, above: 0.35em, below: 0.75em,
+  fill: rgb("#F3F6FA"), stroke: (left: 3pt + navy),
+  inset: (x: 0.85em, y: 0.48em), radius: (right: 3pt),
+)[
+  #set par(first-line-indent: 0em, leading: 0.62em, spacing: 0.35em)
+  #set text(size: 8.8pt)
+  #text(weight: "bold", fill: navy, font: ("Microsoft YaHei", "SimHei"))[本章导航] #h(0.6em)
+  #text(weight: "bold", fill: navy)[核心问题｜]#core #linebreak()
+  #text(weight: "bold", fill: navy)[因果链｜]#chain #linebreak()
+  #text(weight: "bold", fill: navy)[考试映射｜]#exam #linebreak()
+  #text(weight: "bold", fill: navy)[前置知识｜]#pre #linebreak()
+  #text(weight: "bold", fill: green)[一句话｜]#one
+]
+
+#let selfcheck(body) = block(
+  width: 100%, breakable: true, above: 0.5em, below: 0.25em,
+  fill: rgb("#F2F9F4"), stroke: (left: 3pt + green),
+  inset: (x: 0.85em, y: 0.35em), radius: (right: 3pt),
+)[
+  #set par(first-line-indent: 0em, leading: 0.52em, spacing: 0.24em)
+  #set text(size: 8.7pt)
+  #text(weight: "bold", fill: green, font: ("Microsoft YaHei", "SimHei"))[闭卷自测｜5 题] #h(0.5em) #text(size: 8.4pt, fill: rgb("#5A6B7A"))[答案与提示见《习题精讲》对应章]
+  #body
+]
