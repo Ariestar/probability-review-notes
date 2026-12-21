@@ -109,6 +109,36 @@
   )
 ]
 
+
+== 假设检验总表
+
+记上侧分位数为 $u_alpha,t_alpha(n),chi^2_alpha(n),f_alpha(m,n)$，即 $P(T>t_alpha)=alpha$ 等；课件中的下侧分位数 $u_(1-alpha)=u_alpha$。
+
+#block(inset: 0em, breakable: true)[
+  #set text(size: 8.0pt)
+  #table(
+    columns: (1.35fr, 1.55fr, 1.55fr, 1.35fr),
+    align: (left, left, left, left),
+    stroke: 0.4pt + rgb("#C9D3E0"),
+    fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
+    table.header([场景 / $H_0$], [检验统计量及 $H_0$ 下分布], [双侧拒绝域], [单侧拒绝域]),
+    [单正态 $mu=mu_0$，$sigma$ 已知], [$Z=frac(overline(X)-mu_0,sigma_0\/sqrt(n)) ~ N(0,1)$], [$|Z|>u_(alpha\/2)$], [右 $Z>u_alpha$；左 $Z<-u_alpha$],
+    [单正态 $mu=mu_0$，$sigma$ 未知], [$T=frac(overline(X)-mu_0,S\/sqrt(n)) ~ t(n-1)$], [$|T|>t_(alpha\/2)(n-1)$], [右 $T>t_alpha(n-1)$；左 $T<-t_alpha(n-1)$],
+    [单正态 $sigma^2=sigma_0^2$，$mu$ 已知], [$chi^2=frac(sum(X_i-mu_0)^2,sigma_0^2) ~ chi^2(n)$], [$chi^2>chi^2_(alpha\/2)(n)$ 或 $chi^2<chi^2_(1-alpha\/2)(n)$], [右 $chi^2>chi^2_alpha(n)$；左 $chi^2<chi^2_(1-alpha)(n)$],
+    [单正态 $sigma^2=sigma_0^2$，$mu$ 未知], [$chi^2=frac((n-1)S^2,sigma_0^2) ~ chi^2(n-1)$], [$chi^2>chi^2_(alpha\/2)(n-1)$ 或 $chi^2<chi^2_(1-alpha\/2)(n-1)$], [右 $chi^2>chi^2_alpha(n-1)$；左 $chi^2<chi^2_(1-alpha)(n-1)$],
+    [两正态 $mu_1-mu_2=mu_0$，方差已知], [$U=frac(overline(X)-overline(Y)-mu_0,sqrt(sigma_1^2\/n+sigma_2^2\/m)) ~ N(0,1)$], [$|U|>u_(alpha\/2)$], [右 $U>u_alpha$；左 $U<-u_alpha$],
+    [两正态 $mu_1-mu_2=mu_0$，方差未知相等], [$T_w=frac(overline(X)-overline(Y)-mu_0,S_w sqrt(1\/n+1\/m)) ~ t(n+m-2)$], [$|T_w|>t_(alpha\/2)(n+m-2)$], [右 $T_w>t_alpha$；左 $T_w<-t_alpha$],
+    [成对数据 $mu_Z=0$], [$T_Z=frac(overline(Z),S_Z\/sqrt(n)) ~ t(n-1)$], [$|T_Z|>t_(alpha\/2)(n-1)$], [右 $T_Z>t_alpha$；左 $T_Z<-t_alpha$],
+    [两正态方差比 $sigma_1^2=sigma_2^2$], [$F=S_1^2\/S_2^2 ~ F(n-1,m-1)$], [$F>f_(alpha\/2)(n-1,m-1)$ 或 $F<f_(1-alpha\/2)(n-1,m-1)$], [右 $F>f_alpha$；左 $F<f_(1-alpha)$],
+    [大样本 / 比例，$H_0:p=p_0$], [$Z=frac(hat(p)-p_0,sqrt(p_0(1-p_0)\/n)) approx N(0,1)$], [$|Z|>u_(alpha\/2)$], [右 $Z>u_alpha$；左 $Z<-u_alpha$],
+  )
+]
+
+#note("假设检验与置信区间的关系")[
+  对正态总体均值的双侧检验：在水平 $alpha$ 下拒绝 $H_0:mu=mu_0$，当且仅当 $mu_0$ 不在 $mu$ 的 $1-alpha$ 置信区间内。
+  单侧检验对应单侧置信限；方差检验对应方差置信区间。$p$ 值是拒绝 $H_0$ 的最小显著性水平。
+]
+
 == 课件作业题精选（第九、十周）
 
 作业题的价值在于“把方法用一遍”。下面先给出题号索引，再挑 6 道最能代表题型的题写完整解答；其余题可按索引回到对应小节对照。
@@ -211,7 +241,7 @@
 
 == 考前 30 分钟速记
 
-=== 六章易混概念对照
+=== 七章易混概念对照
 
 #table(
   columns: (1.1fr, 1.55fr, 1.55fr),
@@ -238,6 +268,12 @@
   [单侧 vs 双侧分位数], [单侧 95% 用 $z_(0.05)$；双侧 95% 用 $z_(0.025)$], [双侧 90% 也用 $z_(0.05)$],
   [统计量 vs 枢轴量], [统计量不含未知参数；枢轴量含参数但分布已知], [枢轴量用来反解参数],
   [估计量 vs 估计值], [估计量是随机变量；估计值是观测后的数], [$hat(theta)(bold(X))$ vs $hat(theta)(bold(x))$],
+  [$H_0$ vs $H_1$], [地位不对称；$H_0$ 受保护，$H_1$ 是待证明的备择], [控制第一类错误；想证明的放 $H_1$],
+  [第一类 vs 第二类错误], [弃真：$H_0$ 真却拒绝；存伪：$H_1$ 真却不拒绝], [$alpha=P_("H0")(X in W)$；$beta=P_("H1")(X in W^c)$],
+  [$p$ 值 vs $alpha$], [$p$ 值是 $H_0$ 下观测更极端的概率；$alpha$ 是事先定的水平], [$p<=alpha$ 拒绝；$p$ 不是 $P(H_0 mid "数据")$],
+  [不拒绝 $H_0$ vs 接受 $H_0$], [前者只表示证据不足；后者把“未拒绝”误当成“证明为真”], [规范表述：“不拒绝 $H_0$”],
+  [配对 t vs 独立两样本 t], [配对作差，自由度 $n-1$；独立两样本合并，自由度 $n+m-2$], [同一对象两次测量 / 天然成对 → 配对],
+  [双侧 vs 单侧检验], [双侧两端各 $alpha\/2$；单侧一端 $alpha$], [由 $H_1$ 方向决定，不能看数据临时改],
 )
 
 === 必背公式卡
@@ -265,6 +301,11 @@
   + C-R 下界：$op("Var")T >= [g'(theta)]^2\/[n I(theta)]$；有效估计达到下界。
   + 均值区间：$overline(X)+-u_(alpha\/2)sigma\/sqrt(n)$（已知）；$overline(X)+-t_(alpha\/2)(n-1)S\/sqrt(n)$（未知）。
   + 方差区间：$[frac((n-1)S^2,chi^2_(alpha\/2)(n-1)), frac((n-1)S^2,chi^2_(1-alpha\/2)(n-1))]$。
+  + 两类错误：$alpha(theta)=P_theta(X in W)$（$theta in Theta_0$）；$beta(theta)=P_theta(X in W^c)$（$theta in Theta_1$）；功效 $g_W(theta)=P_theta(X in W)$。
+  + $p$ 值：$H_0$ 下统计量比观测值更极端的概率；$p<=alpha$ 拒绝 $H_0$。
+  + 单正态均值检验：$sigma$ 已知 $Z~N(0,1)$；$sigma$ 未知 $T~t(n-1)$。
+  + 单正态方差检验：$mu$ 已知 $chi^2~chi^2(n)$；$mu$ 未知 $chi^2~chi^2(n-1)$。
+  + 两样本：方差已知 $U~N(0,1)$；未知相等 $T_w~t(n+m-2)$；方差比 $F~F(n-1,m-1)$；成对 $T_Z~t(n-1)$。
 ]
 
 === 看到题，先问三句话
@@ -283,6 +324,7 @@
   [是固定有限 $n$ 还是 $n->oo$？], [极限定理：LLN / CLT；区间估计用分位数], [有限样本：直接求分布 / 期望],
   [总体分布已知吗？参数是否已知？], [参数估计 / 区间估计；选 $z$ 或 $t$ / $chi^2$ / $F$], [非参数：经验分布或大样本近似],
   [要“点估计”还是“区间估计”？], [点估计：矩估计 / MLE；区间：枢轴量], [评价好坏：无偏 / 有效 / 相合 / MSE],
+  [要“判断断言是否成立”吗？], [假设检验：写 $H_0,H_1$，选 $Z/t/chi^2/F$，定拒绝域], [注意单双侧、两类错误、$p$ 值解释],
 )
 
 == 公式速查
@@ -374,6 +416,25 @@
   + 非正态大样本：$overline(X)+-z_(alpha\/2)S\/sqrt(n)$（$n$ 大）。
 ]
 
+
+=== 假设检验
+
+#block(fill: rgb("#F7F9FC"), stroke: 0.5pt + rgb("#C9D3E0"), inset: 1em, radius: 3pt)[
+  #set par(first-line-indent: 0em)
+  + 两类错误：第一类（弃真）概率 $alpha(theta)=P_theta(X in W)$；第二类（存伪）概率 $beta(theta)=P_theta(X in W^c)$；功效 $g_W(theta)=P_theta(X in W)=1-beta(theta)$（$theta in Theta_1$）。
+  + 水平 $alpha$：$P_theta(X in W)<=alpha$，$forall theta in Theta_0$；$p$ 值：$H_0$ 下统计量更极端的概率，$p<=alpha$ 拒绝。
+  + 单正态均值（$sigma$ 已知）：$Z=frac(overline(X)-mu_0,sigma_0\/sqrt(n))$；双侧 $|Z|>u_(alpha\/2)$，右侧 $Z>u_alpha$，左侧 $Z<-u_alpha$。
+  + 单正态均值（$sigma$ 未知）：$T=frac(overline(X)-mu_0,S\/sqrt(n))~t(n-1)$；双侧 $|T|>t_(alpha\/2)(n-1)$。
+  + 单正态方差（$mu$ 已知）：$chi^2=frac(sum(X_i-mu_0)^2,sigma_0^2)~chi^2(n)$；右侧 $chi^2>chi^2_alpha(n)$。
+  + 单正态方差（$mu$ 未知）：$chi^2=frac((n-1)S^2,sigma_0^2)~chi^2(n-1)$；双侧 $chi^2>chi^2_(alpha\/2)$ 或 $chi^2<chi^2_(1-alpha\/2)$。
+  + 两正态均值差（方差已知）：$U=frac(overline(X)-overline(Y)-mu_0,sqrt(sigma_1^2\/n+sigma_2^2\/m))~N(0,1)$。
+  + 两正态均值差（方差未知相等）：$T_w=frac(overline(X)-overline(Y)-mu_0,S_w sqrt(1\/n+1\/m))~t(n+m-2)$。
+  + 成对数据：$Z_i=X_i-Y_i$，$T_Z=frac(overline(Z),S_Z\/sqrt(n))~t(n-1)$。
+  + 两正态方差比：$F=S_1^2\/S_2^2~F(n-1,m-1)$；双侧 $F>f_(alpha\/2)$ 或 $F<f_(1-alpha\/2)$；单侧相应取右 / 左尾。
+  + 大样本比例：$Z=frac(hat(p)-p_0,sqrt(p_0(1-p_0)\/n)) approx N(0,1)$。
+  + 结论：拒绝 $H_0$ 有显著证据支持 $H_1$；不拒绝 $H_0$ 只是证据不足；双侧 $Z\/t$ 检验与 $1-alpha$ 置信区间结论一致。
+]
+
 == 高频易错点清单
 
 #block(fill: rgb("#FBF0EE"), stroke: 0.5pt + rgb("#E3B5AE"), inset: 1em, radius: 3pt)[
@@ -421,17 +482,27 @@
   + #strong[单双侧分位数]：单侧 95% 用 $z_(0.05)$；双侧 95% 用 $z_(0.025)$；双侧 90% 用 $z_(0.05)$。
   + #strong[两样本均值差]：只有方差未知但相等才合并 $S_w$；自由度 $n_1+n_2-2$。
   + #strong[方差比区间]：下限除以较大的 $f_(alpha\/2)$，上限除以较小的 $f_(1-alpha\/2)$。
+  + #strong[假设检验结论]：只能“拒绝 $H_0$”或“不拒绝 $H_0$”，不能写“接受/证明 $H_0$”。
+  + #strong[$p$ 值解释]：$p$ 值是 $H_0$ 下比观测值更极端的概率，不是 $P(H_0 "为真" mid "数据")$。
+  + #strong[两类错误]：第一类错误只在 $H_0$ 为真时谈，第二类错误只在 $H_1$ 为真时谈；不要把 $alpha,beta$ 弄反。
+  + #strong[单双侧]：单侧用 $alpha$ 临界值，双侧用 $alpha\/2$；$p$ 值也必须与方向一致。
+  + #strong[单正态均值检验]：$sigma$ 已知用 $Z$；$sigma$ 未知用 $t(n-1)$；总体非正态小样本不能用 $t$。
+  + #strong[单正态方差检验]：$mu$ 已知自由度 $n$，$mu$ 未知自由度 $n-1$；双侧 $chi^2$ 拒绝域两端不对称。
+  + #strong[成对数据]：作差后单样本 $t(n-1)$；不能把配对数据当独立两样本。
+  + #strong[两样本方差齐性]：合并 $T_w$ 要求方差相等；方差不齐且小样本不能直接套；大样本可用近似 $U$。
+  + #strong[$F$ 检验分位数]：双侧 $F$ 用 $f_(alpha\/2)$ 与 $f_(1-alpha\/2)$；$f_(1-alpha\/2)(n-1,m-1)=1\/f_(alpha\/2)(m-1,n-1)$。
+  + #strong[假设方向]：不能看样本方差谁大就临时把双侧改成单侧；拒绝域方向由事先设定的 $H_1$ 决定。
 ]
 
 == 复习路线建议
 
 #block(fill: rgb("#F0F7F2"), stroke: 0.5pt + rgb("#B7D3C0"), inset: 1em, radius: 3pt)[
   #set par(first-line-indent: 0em)
-  + #strong[第一轮（4 天）]：按本笔记目录通读六章，重点掌握定义、定理条件、常见分布表与三大抽样分布；每节做完例题后遮住解答重做。
-  + #strong[第二轮（4 天）]：只做“题型识别”——先判断属于古典 / 几何 / 条件 / 全概率 / 独立性 / 卷积 / 变换 / 协方差 / 极限定理 / 抽样分布 / 矩估计 / MLE / C-R / 区间估计，再动手。
-  + #strong[第三轮（3 天）]：刷课件例题与作业题，整理错题；特别关注“边缘 vs 联合”“不相关 vs 独立”“$z$ vs $t$”“C-R 下界与 UMVUE”“置信水平解释”五类高频错误。
-  + #strong[第四轮（2 天）]：做模拟卷（前三章 + 后三章），限时完成并对照评分要点；把公式速查中的公式闭卷默写一遍。
-  + #strong[考前]：背常见分布表、抽样定理、区间估计总表；闭卷复现：全概率、贝叶斯、卷积、二元正态条件、Chebyshev、CLT、三大分布构造、C-R、单 / 双总体区间。
+  + #strong[第一轮（5 天）]：按本笔记目录通读七章，重点掌握定义、定理条件、常见分布表、三大抽样分布与假设检验框架；每节做完例题后遮住解答重做。
+  + #strong[第二轮（4 天）]：只做“题型识别”——先判断属于古典 / 几何 / 条件 / 全概率 / 独立性 / 卷积 / 变换 / 协方差 / 极限定理 / 抽样分布 / 矩估计 / MLE / C-R / 区间估计 / 假设检验，再动手。
+  + #strong[第三轮（3 天）]：刷课件例题与作业题，整理错题；特别关注“边缘 vs 联合”“不相关 vs 独立”“$z$ vs $t$”“C-R 下界与 UMVUE”“置信水平解释”“第一类 vs 第二类错误”六类高频错误。
+  + #strong[第四轮（2 天）]：做模拟卷（前三章 + 后三章 + 假设检验），限时完成并对照评分要点；把公式速查中的公式闭卷默写一遍。
+  + #strong[考前]：背常见分布表、抽样定理、区间估计总表、假设检验总表；闭卷复现：全概率、贝叶斯、卷积、二元正态条件、Chebyshev、CLT、三大分布构造、C-R、单 / 双总体区间、$Z/t/chi^2/F$ 检验。
 ]
 
 #align(center)[
