@@ -184,7 +184,7 @@
 ]
 
 #example("由样本值计算常用统计量")[
-  设某样本观测值为 $2,4,4,5,9$，$n=5$。计算 $overline(X), S^2, A_2, B_2, X_((1)), X_((5))$。
+  #strong[题目]：设某样本观测值为 $2,4,4,5,9$，$n=5$。计算 $overline(X), S^2, A_2, B_2, X_((1)), X_((5))$。
 
   #strong[解]：
   $ overline(X) = frac(2+4+4+5+9,5) = frac(24,5) = 4.8. $
@@ -196,7 +196,7 @@
 ]
 
 #example("正态总体样本方差的期望")[
-  设 $X_1,dots,X_n$ iid $N(mu,sigma^2)$。证明 $S^2$ 是 $sigma^2$ 的无偏估计。
+  #strong[题目]：设 $X_1,dots,X_n$ iid $N(mu,sigma^2)$。证明 $S^2$ 是 $sigma^2$ 的无偏估计。
 
   #strong[证]：$sum (X_i-overline(X))^2 = sum(X_i-mu)^2 - n(overline(X)-mu)^2$。
   令 $Y_i=X_i-mu ~ N(0,sigma^2)$，则 $sum (Y_i\/sigma)^2 ~ chi^2(n)$，$sqrt(n)(overline(X)-mu)\/sigma ~ N(0,1)$。
@@ -207,7 +207,7 @@
 ]
 
 #example("均匀总体最大值 / 最小值的分布")[
-  设 $X_1,dots,X_n$ iid $U(0,theta)$，$theta>0$。求 $X_((n))$、$X_((1))$ 的密度与期望。
+  #strong[题目]：设 $X_1,dots,X_n$ iid $U(0,theta)$，$theta>0$。求 $X_((n))$、$X_((1))$ 的密度与期望。
 
   #strong[解]：$F(x)=x\/theta$（$0<x<theta$），$f(x)=1\/theta$。故对 $0<x<theta$：
   $ f_((n))(x) = n (frac(x,theta))^(n-1) frac(1,theta) = frac(n x^(n-1),theta^n), quad
@@ -257,7 +257,7 @@ $ op("Var")(X_i^2) = op("E")X_i^4 - (op("E")X_i^2)^2 = 3-1 = 2. $
 ]
 
 #example("χ² 分布的线性变换/独立和")[
-  设 $X_1,dots,X_5$ iid $N(0,1)$，$Y_1,dots,Y_3$ iid $N(0,1)$，两组独立。
+  #strong[题目]：设 $X_1,dots,X_5$ iid $N(0,1)$，$Y_1,dots,Y_3$ iid $N(0,1)$，两组独立。
   (1) 求 $sum_(i=1)^5 X_i^2 + sum_(j=1)^3 Y_j^2$ 的分布；
   (2) 求 $frac(sum_(i=1)^5 X_i^2 \/ 5, sum_(j=1)^3 Y_j^2 \/ 3)$ 的分布。
 
@@ -300,7 +300,7 @@ $ op("Var")(X_i^2) = op("E")X_i^4 - (op("E")X_i^2)^2 = 3-1 = 2. $
 ]
 
 #example("由正态样本构造 t 统计量")[
-  假设 $X_1,dots,X_n, Y_1,dots,Y_n$ 分别是来自正态总体 $N(0,n)$（即方差为 $n$）的两个独立样本。
+  #strong[题目]：假设 $X_1,dots,X_n, Y_1,dots,Y_n$ 分别是来自正态总体 $N(0,n)$（即方差为 $n$）的两个独立样本。
   求
   $ Z = frac(sum_(i=1)^n X_i, sqrt(sum_(i=1)^n Y_i^2)) $
   的分布。
@@ -349,7 +349,7 @@ $ op("Var")(X_i^2) = op("E")X_i^4 - (op("E")X_i^2)^2 = 3-1 = 2. $
 ]
 
 #example("F 分布构造：平方和之比")[
-  假设 $X_1,dots,X_15$ 是来自正态总体 $N(0,2^2)$ 的简单随机样本，求
+  #strong[题目]：假设 $X_1,dots,X_15$ 是来自正态总体 $N(0,2^2)$ 的简单随机样本，求
   $ Z = frac(X_1^2+dots+X_10^2, 2(X_11^2+dots+X_15^2)) $
   的分布。
 
@@ -378,7 +378,7 @@ $ op("Var")(X_i^2) = op("E")X_i^4 - (op("E")X_i^2)^2 = 3-1 = 2. $
 ]
 
 #example("F 分布的倒数与 t²")[
-  设 $T ~ t(10)$，$F ~ F(4,6)$。
+  #strong[题目]：设 $T ~ t(10)$，$F ~ F(4,6)$。
   (1) 求 $T^2$ 的分布；(2) 求 $1\/F$ 的分布；(3) 用 $F$ 分位数表示 $P(T^2 <= c)$。
 
   #strong[解]：(1) 由构造 $T=frac(X,sqrt(Y\/10))$，$X~N(0,1)$，$Y~chi^2(10)$ 独立，则 $T^2=frac(X^2,Y\/10)=frac(X^2\/1,Y\/10) ~ F(1,10)$。
@@ -445,7 +445,7 @@ $ op("Var")(X_i^2) = op("E")X_i^4 - (op("E")X_i^2)^2 = 3-1 = 2. $
 ]
 
 #example("正态总体均值与方差的概率计算")[
-  设 $X_1,dots,X_16$ iid $N(mu,sigma^2)$，$S^2$ 为样本方差。求 $P(frac(15 S^2, sigma^2) <= 24.996)$。
+  #strong[题目]：设 $X_1,dots,X_16$ iid $N(mu,sigma^2)$，$S^2$ 为样本方差。求 $P(frac(15 S^2, sigma^2) <= 24.996)$。
 
   #strong[解]：由抽样定理，$frac(15S^2,sigma^2) ~ chi^2(15)$。查表（自由度 15）：
   $ P(frac(15S^2,sigma^2) <= 24.996) = 1 - P(chi^2(15) > 24.996). $
@@ -453,7 +453,7 @@ $ op("Var")(X_i^2) = op("E")X_i^4 - (op("E")X_i^2)^2 = 3-1 = 2. $
 ]
 
 #example("利用 t 分布求概率")[
-  设 $X_1,dots,X_10$ iid $N(mu,sigma^2)$，$overline(X)$ 与 $S^2$ 分别为样本均值与样本方差。求 $P(frac(overline(X)-mu, S\/sqrt(10)) <= 1.833)$。
+  #strong[题目]：设 $X_1,dots,X_10$ iid $N(mu,sigma^2)$，$overline(X)$ 与 $S^2$ 分别为样本均值与样本方差。求 $P(frac(overline(X)-mu, S\/sqrt(10)) <= 1.833)$。
 
   #strong[解]：由抽样定理推论，
   $ T = frac(overline(X)-mu, S\/sqrt(n)) = frac(frac(overline(X)-mu,sigma\/sqrt(n)), sqrt(frac((n-1)S^2,sigma^2)\/(n-1))) ~ t(n-1). $

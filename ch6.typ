@@ -76,6 +76,8 @@
 ]
 
 #example("常见参数的点估计")[
+  #strong[题目]：写出常见总体参数（均值、方差、Bernoulli $p$、指数 $lambda$、均匀上界 $theta$）的点估计，并说明同一参数可以有多个估计量。
+
   + 总体 $X$ 的均值 $mu$：用 $overline(X)=frac(1,n)sum X_i$ 估计；
   + 总体 $X$ 的方差 $sigma^2$：用 $S^2=frac(1,n-1)sum (X_i-overline(X))^2$ 估计；
   + Bernoulli 总体 $B(1,p)$：用 $hat(p)=frac(1,n)sum X_i=overline(X)$ 估计；
@@ -99,6 +101,8 @@
 ]
 
 #example("无偏估计的例子")[
+  #strong[题目]：验证样本均值 $overline(X)$ 是 $mu$ 的无偏估计、样本方差 $S^2$ 是 $sigma^2$ 的无偏估计。
+
   (a) $mu=op("E")X$：$overline(X)_n=frac(1,n)sum X_i$ 是 $mu$ 的无偏估计，因为 $op("E")overline(X)=mu$。
   (b) $sigma^2=op("Var")X$：$S^2=frac(1,n-1)sum (X_i-overline(X))^2$ 是 $sigma^2$ 的无偏估计。
 
@@ -160,6 +164,8 @@
 ]
 
 #example("相合但不是无偏的例子")[
+  #strong[题目]：判断 $overline(X)$、$B_2$、$X_1$ 的无偏性与相合性，并说明无偏与相合不等价。
+
   $overline(X)$ 是 $mu$ 的无偏、相合估计（$op("Var")=sigma^2\/n->0$）。
   $B_2=frac(1,n)sum(X_i-overline(X))^2$ 是 $sigma^2$ 的有偏（但渐近无偏）估计，$op("E")B_2=frac(n-1,n)sigma^2->sigma^2$，且 $B_2->p sigma^2$，故相合。
   反之，$X_1$ 是 $mu$ 的无偏估计，但 $op("Var")(X_1)=sigma^2$ 不趋于 0，故#hl[无偏但不相合]；这说明无偏性与相合性是两个不同标准。
@@ -207,7 +213,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("偏差与方差的权衡：U(0,θ) 的 MLE 与矩估计")[
-  设 $X_1,dots,X_n$ iid $U(0,theta)$。矩估计 $hat(theta)_("矩")=2overline(X)$ 无偏；MLE 为 $hat(theta)_("MLE")=X_((n))$，有偏。比较 MSE。
+  #strong[题目]：设 $X_1,dots,X_n$ iid $U(0,theta)$。矩估计 $hat(theta)_("矩")=2overline(X)$ 无偏；MLE 为 $hat(theta)_("MLE")=X_((n))$，有偏。比较 MSE。
 
   #strong[解]：对矩估计：
   $ op("E")2overline(X)=theta, quad op("Var")(2overline(X))=4 frac(op("Var")X,n)=4 frac(theta^2\/12,n)=frac(theta^2,3n), $
@@ -260,7 +266,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("一般总体的均值和方差")[
-  设 $X_1,dots,X_n$ 是来自总体 $X$ 的样本，$op("E")X=mu$，$op("Var")X=sigma^2<oo$ 未知，求 $mu$ 与 $sigma^2$ 的矩估计。
+  #strong[题目]：设 $X_1,dots,X_n$ 是来自总体 $X$ 的样本，$op("E")X=mu$，$op("Var")X=sigma^2<oo$ 未知，求 $mu$ 与 $sigma^2$ 的矩估计。
 
   #strong[解]：令
   $ overline(X) = mu, quad B_2 = sigma^2 quad ("或" A_2 = mu^2+sigma^2). $
@@ -270,6 +276,8 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("常见分布的矩估计")[
+  #strong[题目]：求 Bernoulli、Poisson、指数、正态、几何、均匀总体的矩估计。
+
   + #strong[Bernoulli]：$X_i~B(1,p)$，$op("E")X=p$，故 $hat(p)=overline(X)=k\/n$（$k$ 为成功次数）。
   + #strong[Poisson]：$X_i~P(lambda)$，$op("E")X=lambda$，故 $hat(lambda)=overline(X)$。
   + #strong[指数]：$X_i~"Exp"(lambda)$，$op("E")X=1\/lambda$，故 $hat(lambda)=1\/overline(X)$。
@@ -279,7 +287,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("均匀分布 U(θ₁,θ₂) 的矩估计")[
-  设 $X_1,dots,X_n$ iid $U(theta_1,theta_2)$，$theta_2>theta_1$。求 $theta_1,theta_2$ 的矩估计。
+  #strong[题目]：设 $X_1,dots,X_n$ iid $U(theta_1,theta_2)$，$theta_2>theta_1$。求 $theta_1,theta_2$ 的矩估计。
 
   #strong[解]：$op("E")X=frac(1,2)(theta_1+theta_2)$，$op("Var")X=frac((theta_2-theta_1)^2,12)$。令
   $ overline(X)=frac(1,2)(theta_1+theta_2), quad hat(sigma)^2 = frac(1,12)(theta_2-theta_1)^2, $
@@ -293,7 +301,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("相关系数 ρ 的矩估计")[
-  设 $(X_i,Y_i)$ 是来自 $(X,Y)$ 的样本。总体相关系数
+  #strong[题目]：设 $(X_i,Y_i)$ 是来自 $(X,Y)$ 的样本。总体相关系数
   $ rho = frac(op("Cov")(X,Y), sqrt(op("Var")X op("Var")Y)) = frac(op("E")(X Y)-op("E")X op("E")Y, sqrt(op("Var")X op("Var")Y)). $
   由替换原则，
   $ hat(rho) = frac(frac(1,n)sum(X_i-overline(X))(Y_i-overline(Y)), hat(sigma)_X hat(sigma)_Y) = frac(sum(X_i-overline(X))(Y_i-overline(Y)), sqrt(sum(X_i-overline(X))^2 sum(Y_i-overline(Y))^2)), $
@@ -301,7 +309,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("捕鱼问题（矩估计）")[
-  为了估计湖中的鱼数 $N$，从湖中钓出 $M$ 条鱼做上记号后放回湖中，然后再从湖中同时钓出 $n$ 条鱼，结果其中有 $m$ 条标有记号。
+  #strong[题目]：为了估计湖中的鱼数 $N$，从湖中钓出 $M$ 条鱼做上记号后放回湖中，然后再从湖中同时钓出 $n$ 条鱼，结果其中有 $m$ 条标有记号。
   这里 $N$ 是未知参数，$M$ 及 $n$ 已知，如何估计 $N$？
 
   #strong[解]：定义
@@ -316,7 +324,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("E(X)=c 而参数无关时：用高阶矩")[
-  设 $P(X=1)=P(X=-1)=theta$，$P(X=0)=1-2theta$，$0<theta<1\/2$。给定样本 $X_1,dots,X_n$，求 $theta$ 的矩估计。
+  #strong[题目]：设 $P(X=1)=P(X=-1)=theta$，$P(X=0)=1-2theta$，$0<theta<1\/2$。给定样本 $X_1,dots,X_n$，求 $theta$ 的矩估计。
 
   #strong[解]：$op("E")X = 1 dot theta + (-1)theta + 0 = 0$，与 $theta$ 无关，一阶矩方程无信息。改用二阶矩：
   $ op("E")X^2 = 1^2 theta + (-1)^2 theta + 0 = 2theta. $
@@ -343,7 +351,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("最大似然原理：选哪个箱子？")[
-  假设有外形相同的两个箱子：甲箱有 99 个白球 1 个黑球，乙箱有 1 个白球 99 个黑球。
+  #strong[题目]：假设有外形相同的两个箱子：甲箱有 99 个白球 1 个黑球，乙箱有 1 个白球 99 个黑球。
   现从中任选一个箱子，然后再从这个箱子中任取一球，结果取出的是白球。问这个球更有可能是从哪个箱子中取出的？
 
   #strong[解]：$P("白" mid "甲")=0.99$，$P("白" mid "乙")=0.01$。白球在甲箱中出现的概率大得多，故更可能取自甲箱。
@@ -394,7 +402,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 1：Bernoulli 总体")[
-  设 $X_1,dots,X_n$ 来自 Bernoulli 总体 $B(1,p)$，求 $p$ 和 $p(1-p)$ 的极大似然估计。
+  #strong[题目]：设 $X_1,dots,X_n$ 来自 Bernoulli 总体 $B(1,p)$，求 $p$ 和 $p(1-p)$ 的极大似然估计。
 
   #strong[解]：$X_i in {0,1}$，$f(x_i;p)=p^(x_i)(1-p)^(1-x_i)$。似然函数
   $ L(p) = product_(i=1)^n p^(x_i)(1-p)^(1-x_i) = p^(sum x_i)(1-p)^(n-sum x_i). $
@@ -409,7 +417,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 2：Poisson 总体")[
-  设 $X_1,dots,X_n$ 来自 Poisson 总体 $P(lambda)$，求 $lambda$ 和 $"e"^(-lambda)$ 的 MLE。
+  #strong[题目]：设 $X_1,dots,X_n$ 来自 Poisson 总体 $P(lambda)$，求 $lambda$ 和 $"e"^(-lambda)$ 的 MLE。
 
   #strong[解]：样本似然
   $ L(lambda) = product_(i=1)^n frac(lambda^(x_i) "e"^(-lambda), x_i!) = frac(lambda^(sum x_i) "e"^(-n lambda), x_1! dots x_n!). $
@@ -421,7 +429,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 3：捕鱼问题（超几何 MLE）")[
-  同矩估计中的捕鱼问题：湖中有 $N$ 条鱼，其中 $M$ 条有记号。第二次钓出 $n$ 条，其中有 $x$ 条有记号。求 $N$ 的 MLE。
+  #strong[题目]：同矩估计中的捕鱼问题：湖中有 $N$ 条鱼，其中 $M$ 条有记号。第二次钓出 $n$ 条，其中有 $x$ 条有记号。求 $N$ 的 MLE。
 
   #strong[解]：第二次钓出的带记号鱼数 $X$ 服从超几何分布：
   $ P(X=x) = frac(C_M^x C_(N-M)^(n-x), C_N^n), $
@@ -438,7 +446,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 4：均匀分布 U(0,θ) 的 MLE")[
-  设 $X_1,dots,X_n$ iid $U(0,theta)$，求 $theta$ 的 MLE，并讨论无偏性、相合性。
+  #strong[题目]：设 $X_1,dots,X_n$ iid $U(0,theta)$，求 $theta$ 的 MLE，并讨论无偏性、相合性。
 
   #strong[解]：样本似然
   $ L(theta) = frac(1,theta^n) bold(1)(0 <= X_1,dots,X_n <= theta) = frac(1,theta^n) bold(1)(max_(1<=i<=n) X_i <= theta). $
@@ -452,7 +460,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 5：均匀分布 U(θ,θ+1) 的 MLE 不唯一")[
-  设 $X_1,dots,X_n$ iid $U(theta,theta+1)$，$-oo<theta<+oo$。求 $theta$ 的 MLE。
+  #strong[题目]：设 $X_1,dots,X_n$ iid $U(theta,theta+1)$，$-oo<theta<+oo$。求 $theta$ 的 MLE。
 
   #strong[解]：似然
   $ L(theta) = bold(1)(theta <= X_((1)) <= X_((n)) <= theta+1). $
@@ -467,7 +475,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 6：指数分布 Exp(λ) 的 MLE")[
-  设 $X_1,dots,X_n$ 来自 $"Exp"(lambda)$（密度 $lambda "e"^(-lambda x)$，$x>0$），求 $lambda$ 的 MLE。
+  #strong[题目]：设 $X_1,dots,X_n$ 来自 $"Exp"(lambda)$（密度 $lambda "e"^(-lambda x)$，$x>0$），求 $lambda$ 的 MLE。
 
   #strong[解]：
   $ L(lambda) = product_(i=1)^n lambda "e"^(-lambda x_i) = lambda^n "e"^(-lambda sum x_i), quad lambda>0. $
@@ -480,7 +488,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 7：几何分布")[
-  设 $X_1,dots,X_n$ 来自几何分布 $P(X=k)=p(1-p)^(k-1)$，$k=1,2,dots$，$0<p<1$。求 $p$ 的 MLE。
+  #strong[题目]：设 $X_1,dots,X_n$ 来自几何分布 $P(X=k)=p(1-p)^(k-1)$，$k=1,2,dots$，$0<p<1$。求 $p$ 的 MLE。
 
   #strong[解]：似然
   $ L(p) = product_(i=1)^n p(1-p)^(x_i-1) = p^n (1-p)^(sum x_i - n). $
@@ -492,7 +500,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 8：正态总体 N(μ,σ²) 的 MLE")[
-  设 $X_1,dots,X_n$ iid $N(mu,sigma^2)$，求 $(mu,sigma^2)$ 的 MLE。
+  #strong[题目]：设 $X_1,dots,X_n$ iid $N(mu,sigma^2)$，求 $(mu,sigma^2)$ 的 MLE。
 
   #strong[解]：
   $ L(mu,sigma^2) = product_(i=1)^n frac(1,sqrt(2pi)sigma) "e"^(-(x_i-mu)^2\/(2sigma^2)) = (2pi)^(-n\/2) sigma^(-n) "e"^(-(1\/(2sigma^2))sum(x_i-mu)^2). $
@@ -507,7 +515,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 9：Hardy–Weinberg 平衡")[
-  基因型 $A A, A a, a a$ 出现的概率分别为 $(1-theta)^2, 2theta(1-theta), theta^2$。现有 $n=1029$ 个样本，其中三种基因型的个体数分别为 $342,500,187$。求 $theta$ 的 MLE。
+  #strong[题目]：基因型 $A A, A a, a a$ 出现的概率分别为 $(1-theta)^2, 2theta(1-theta), theta^2$。现有 $n=1029$ 个样本，其中三种基因型的个体数分别为 $342,500,187$。求 $theta$ 的 MLE。
 
   #strong[解]：似然
   $ L(theta) = (1-theta)^(2 times 342) [2theta(1-theta)]^500 theta^(2 times 187). $
@@ -523,7 +531,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 10：定数截尾实验（指数分布）")[
-  设灯泡寿命 $X ~ "Exp"(lambda)$。对 $n$ 只灯泡进行观测，试验进行到有 $r$ 只灯泡失效为止（定数截尾）。
+  #strong[题目]：设灯泡寿命 $X ~ "Exp"(lambda)$。对 $n$ 只灯泡进行观测，试验进行到有 $r$ 只灯泡失效为止（定数截尾）。
   观测数据为失效的前 $r$ 个次序统计量 $X_((1)),dots,X_((r))$。求 $lambda$ 的 MLE。
 
   #strong[解]：样本似然（前 $r$ 个失效时刻的联合密度乘以剩余 $n-r$ 只在 $X_((r))$ 后仍存活的概率）：
@@ -538,7 +546,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 11：Cauchy 分布（无显式解，数值解）")[
-  设总体 $X ~ "Cauchy"(theta)$，密度
+  #strong[题目]：设总体 $X ~ "Cauchy"(theta)$，密度
   $ f_theta(x) = frac(1,pi(1+(x-theta)^2)), quad theta in RR. $
   求 $theta$ 的 MLE。
 
@@ -658,7 +666,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例：Bernoulli 总体，p 的 C-R 下界")[
-  设 $X ~ B(1,p)$，$p in (0,1)$，$X_1,dots,X_n$ 为样本。求 $p$ 的无偏估计的方差下界，并判断 $overline(X)$ 是否为 UMVUE。
+  #strong[题目]：设 $X ~ B(1,p)$，$p in (0,1)$，$X_1,dots,X_n$ 为样本。求 $p$ 的无偏估计的方差下界，并判断 $overline(X)$ 是否为 UMVUE。
 
   #strong[解]：$f(x;p)=p^x(1-p)^(1-x)$，$log f(X;p)=X ln p+(1-X) ln(1-p)$。
   $ frac(partial log f, partial p) = frac(X,p) - frac(1-X,1-p). $
@@ -671,7 +679,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例：Poisson 总体，λ 的 C-R 下界")[
-  设 $X ~ P(lambda)$，$X_1,dots,X_n$ 为样本。求 $lambda$ 的无偏估计方差下界，并判断 $overline(X)$。
+  #strong[题目]：设 $X ~ P(lambda)$，$X_1,dots,X_n$ 为样本。求 $lambda$ 的无偏估计方差下界，并判断 $overline(X)$。
 
   #strong[解]：$f(x;lambda)=frac(lambda^x,x!) "e"^(-lambda)$，
   $ ln f = X ln lambda - lambda - ln(X!), quad frac(partial ln f, partial lambda)=frac(X,lambda)-1. $
@@ -681,7 +689,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例：正态总体均值 μ 的 C-R 下界")[
-  设 $X ~ N(mu,sigma^2)$，$sigma^2$ 已知，$X_1,dots,X_n$ 为样本。求 $mu$ 的无偏估计方差下界。
+  #strong[题目]：设 $X ~ N(mu,sigma^2)$，$sigma^2$ 已知，$X_1,dots,X_n$ 为样本。求 $mu$ 的无偏估计方差下界。
 
   #strong[解]：$ln f(x;mu)=-ln sqrt(2pi)-frac(1,2)ln sigma^2-frac((x-mu)^2,2sigma^2)$。
   $ frac(partial ln f, partial mu)=frac(X-mu,sigma^2). $
@@ -691,7 +699,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例：正态总体方差 σ² 的 C-R 下界（下界不一定达到）")[
-  设 $X ~ N(mu,sigma^2)$，$X_1,dots,X_n$ 为样本，估计 $sigma^2$。求 C-R 下界，并与 $S^2$ 的方差比较。
+  #strong[题目]：设 $X ~ N(mu,sigma^2)$，$X_1,dots,X_n$ 为样本，估计 $sigma^2$。求 C-R 下界，并与 $S^2$ 的方差比较。
 
   #strong[解]：$ln f(x;sigma^2)=-frac(1,2)ln(2pi)-frac(1,2)ln sigma^2-frac((x-mu)^2,2sigma^2)$。
   $ frac(partial ln f, partial sigma^2) = -frac(1,2sigma^2)+frac((X-mu)^2,2sigma^4). $
@@ -813,7 +821,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 2.1：铜的电阻率（σ 已知）")[
-  在导电材料中，铜的电阻率仅大于银，但含杂质的铜电阻率会增大。现对某电缆厂提供的样品铜电阻率进行 12 次独立重复测量，测得数据如下：
+  #strong[题目]：在导电材料中，铜的电阻率仅大于银，但含杂质的铜电阻率会增大。现对某电缆厂提供的样品铜电阻率进行 12 次独立重复测量，测得数据如下：
   $ 0.0173, 0.0172, 0.0145, 0.0128, 0.0177, 0.0161, $
   $ 0.0156, 0.0151, 0.0138, 0.0159, 0.0140, 0.0146 $（单位略）。
   已知测量仪器的标准差 $sigma=0.0012$，测量没有系统偏差（$op("E")X$ 等于真实电阻率）。估计样品的电阻率。
@@ -824,7 +832,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 2：甲醛浓度（σ 未知，t 区间）")[
-  为了确定某种溶液的甲醛浓度，取样得 4 个独立测定值的平均值 $overline(x)=8.34%$，标准差 $s=0.03%$，并设被测总体服从正态分布。求总体均值 $mu$ 的 95% 置信区间。
+  #strong[题目]：为了确定某种溶液的甲醛浓度，取样得 4 个独立测定值的平均值 $overline(x)=8.34%$，标准差 $s=0.03%$，并设被测总体服从正态分布。求总体均值 $mu$ 的 95% 置信区间。
 
   #strong[解]：$1-alpha=0.95$，$n=4$，自由度 $n-1=3$。查表
   $ t_(alpha\/2)(n-1)=t_(0.025)(3)=3.182, quad frac(s,sqrt(n))=frac(0.03,2)=0.015. $
@@ -834,7 +842,7 @@ $ op("E")[hat(theta)-theta]^2 = op("E")[hat(theta)-op("E")hat(theta)]^2 + [op("E
 ]
 
 #example("例 2.5：德国黑森林化石年龄")[
-  根据钾氩比估算出德国黑森林中发掘的 19 个化石样品的形成年龄（单位：百万年）：
+  #strong[题目]：根据钾氩比估算出德国黑森林中发掘的 19 个化石样品的形成年龄（单位：百万年）：
   $ 249, 254, 243, 268, 253, 269, 287, 241, 273, $
   $ 306, 303, 280, 260, 256, 278, 344, 304, 283, 310. $
   假设每个样品估算年代都服从正态分布 $N(mu,sigma^2)$。求：
@@ -903,7 +911,7 @@ $ overline(Y)=frac(1,n_2)sum Y_j, quad S_2^2=frac(1,n_2-1)sum(Y_j-overline(Y))^2
 ]
 
 #example("例 3.1：两个渔场的鲫鱼质量差")[
-  $X,Y$ 两个渔场在春季放养相同的鲫鱼苗，但使用不同的饲料饲养。三个月后，从 $X$ 渔场打捞出 16 条鲫鱼，从 $Y$ 渔场打捞出 14 条，分别称量并算得：
+  #strong[题目]：$X,Y$ 两个渔场在春季放养相同的鲫鱼苗，但使用不同的饲料饲养。三个月后，从 $X$ 渔场打捞出 16 条鲫鱼，从 $Y$ 渔场打捞出 14 条，分别称量并算得：
   $ overline(x)_n=0.181, quad S_1=0.021; quad overline(y)_m=0.185, quad S_2=0.020. $
   假设 $X,Y$ 渔场的鲫鱼质量分别服从 $N(mu_1,sigma^2)$ 与 $N(mu_2,sigma^2)$，且两者方差相等。求 $mu_1-mu_2$ 的置信水平为 0.95 的置信区间。
 
@@ -919,7 +927,7 @@ $ overline(Y)=frac(1,n_2)sum Y_j, quad S_2^2=frac(1,n_2-1)sum(Y_j-overline(Y))^2
 ]
 
 #example("两正态总体的 MLE 与无偏修正（课件问题）")[
-  设 $X ~ N(mu_1,sigma_1^2)$，$Y ~ N(mu_2,sigma_2^2)$，两样本独立，样本量 $n,m$。
+  #strong[题目]：设 $X ~ N(mu_1,sigma_1^2)$，$Y ~ N(mu_2,sigma_2^2)$，两样本独立，样本量 $n,m$。
 
   #strong[(1) 求 $(mu_1,mu_2,sigma_1^2,sigma_2^2)$ 的 MLE]：
   似然分解为两组，分别求：
@@ -948,7 +956,7 @@ $ overline(Y)=frac(1,n_2)sum Y_j, quad S_2^2=frac(1,n_2-1)sum(Y_j-overline(Y))^2
 ]
 
 #example("例 4.1：血小板数的置信区间")[
-  随机抽样调查了 30 个 30 岁健康公民的血小板数（单位：万/mm³）：
+  #strong[题目]：随机抽样调查了 30 个 30 岁健康公民的血小板数（单位：万/mm³）：
   $ 26,19,18,16,26,17,20,20,19,22,19,12,29,15,22, $
   $ 19,27,25,28,24,35,28,19,23,31,30,23,30,17,22. $
   用 $mu$ 表示 30 岁健康公民血小板数的总体均值。
@@ -967,7 +975,7 @@ $ overline(Y)=frac(1,n_2)sum Y_j, quad S_2^2=frac(1,n_2-1)sum(Y_j-overline(Y))^2
 ]
 
 #example("一般参数的渐近置信区间")[
-  设总体 $X$ 有密度 ${f(x;theta):theta in Theta subset RR}$，$X$ 可以多维；$hat(theta)$ 是 $theta$ 的相合估计，满足渐近正态性：
+  #strong[题目]：设总体 $X$ 有密度 ${f(x;theta):theta in Theta subset RR}$，$X$ 可以多维；$hat(theta)$ 是 $theta$ 的相合估计，满足渐近正态性：
   $ sqrt(n)(hat(theta)-theta) arrow.r.double^d N(0, Sigma(theta)). $
   则
   $ eta = frac(sqrt(n)(hat(theta)-theta), sqrt(Sigma(hat(theta)))) arrow.r.double^d N(0,1). $

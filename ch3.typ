@@ -69,6 +69,8 @@
 ]
 
 #example("反例：F(x,y)=1{x+y≥0} 不是联合分布函数")[
+  #strong[题目]：判断 $F(x,y)=cases(1 & quad x+y>=0, 0 & quad x+y<0)$ 是否为某个二维随机向量的联合分布函数，并说明理由。
+
   令
   $ F(x,y) = cases(1 & quad x+y>=0, 0 & quad x+y<0). $
   它关于 $x,y$ 单调不减、右连续，且 $F(-oo,y)=F(x,-oo)=0$，$F(+oo,+oo)=1$。
@@ -134,7 +136,7 @@
 ]
 
 #example("掷硬币三次")[
-  把一枚均匀硬币抛掷三次。设 $X$ 为正面出现的次数，$Y$ 为正面次数与反面次数之差的绝对值，求 $(X,Y)$ 的分布律。
+  #strong[题目]：把一枚均匀硬币抛掷三次。设 $X$ 为正面出现的次数，$Y$ 为正面次数与反面次数之差的绝对值，求 $(X,Y)$ 的分布律。
 
   #strong[解] 三次结果共 8 个等可能样本点。
   + $X=0$（全反）：$Y=|0-3|=3$，1 个样本点；
@@ -148,7 +150,7 @@
 ]
 
 #example("含参数的列联表")[
-  已知 $(X,Y)$ 的联合分布律为
+  #strong[题目]：已知 $(X,Y)$ 的联合分布律为
 
   #table(
     columns: (auto, auto, auto, auto),
@@ -172,7 +174,7 @@
 ]
 
 #example("微信广告：泊松分裂")[
-  设手机在 $[0,t]$ 内收到的微信数 $N ~ P(lambda t)$。每条微信是否为广告与其他微信独立，
+  #strong[题目]：设手机在 $[0,t]$ 内收到的微信数 $N ~ P(lambda t)$。每条微信是否为广告与其他微信独立，
   是广告的概率为 $p$。求：
   (a) 已知收到 $n$ 条微信，其中广告数 $K$ 的分布；(b) 当 $p=0.35$、$n=8$ 时最可能的广告数；
   (c) $[0,t]$ 内广告微信数 $K$ 的分布；(d) $lambda t=11.5$，$p=0.35$ 时最可能的广告数。
@@ -188,7 +190,7 @@
 ]
 
 #example("三项分布")[
-  设 $A,B,C$ 为完备事件组，$P(A)=p_1$，$P(B)=p_2$，$P(C)=p_3$。独立重复试验 $n$ 次，
+  #strong[题目]：设 $A,B,C$ 为完备事件组，$P(A)=p_1$，$P(B)=p_2$，$P(C)=p_3$。独立重复试验 $n$ 次，
   用 $X_1,X_2,X_3$ 分别表示 $A,B,C$ 发生的次数，则
   $ P(X_1=i, X_2=j, X_3=k) = frac(n!, i! j! k!) p_1^i p_2^j p_3^k, quad i+j+k=n. $
   求 $X_1$ 与 $(X_1,X_2)$ 的边缘分布。
@@ -240,7 +242,7 @@
 ]
 
 #example("指数型联合密度")[
-  设 $(X,Y)$ 的密度为
+  #strong[题目]：设 $(X,Y)$ 的密度为
   $ f(x,y) = cases(2 "e"^(-(2x+y)) & quad x>0 "且" y>0, 0 & quad "其他"). $
   (1) 求 $F(x,y)$；(2) 求 $P(Y<=X)$。
 
@@ -253,7 +255,7 @@
 ]
 
 #example("三角形区域上的密度")[
-  设 $(X,Y)$ 的密度为
+  #strong[题目]：设 $(X,Y)$ 的密度为
   $ f(x,y) = cases(6 & quad x^2<=y<=x, 0 & quad "其他"). $
   (1) 求边缘密度 $f_X,f_Y$；(2) 判断 $X,Y$ 是否独立。
 
@@ -267,7 +269,7 @@
 ]
 
 #example("单位圆上的均匀分布")[
-  设 $(X,Y)$ 在单位圆 $D={x^2+y^2<=1}$ 上均匀分布。求边缘密度，并判断独立性。
+  #strong[题目]：设 $(X,Y)$ 在单位圆 $D={x^2+y^2<=1}$ 上均匀分布。求边缘密度，并判断独立性。
 
   #strong[解] 圆面积 $pi$，故 $f(x,y)=1/pi$（$x^2+y^2<=1$）。
   对固定的 $x in (-1,1)$，$y$ 从 $-sqrt(1-x^2)$ 到 $sqrt(1-x^2)$：
@@ -277,7 +279,7 @@
 ]
 
 #example("课堂练习：独立正态与均匀的联合密度")[
-  设 $X ~ N(0,sigma^2)$，$Y ~ U(-a,a)$，且 $X,Y$ 独立，求联合密度。
+  #strong[题目]：设 $X ~ N(0,sigma^2)$，$Y ~ U(-a,a)$，且 $X,Y$ 独立，求联合密度。
   $ f(x,y)=f_X(x) f_Y(y)=frac(1,sqrt(2pi) sigma) "e"^(-x^2/(2 sigma^2)) dot frac(1,2a), quad x in RR, -a<y<a. $
   若进一步求 $P(|X-Y|<=5)$ 之类，只需在区域 $|x-y|<=5$ 上积分。
 ]
@@ -347,7 +349,7 @@ $ F_Z(z)=P(X+Y<=z)=integral.double_(x+y<=z) f(x,y) dif x dif y = integral_(-oo)^
 对 $z$ 求导，得 $f_Z(z)=integral_(-oo)^(+oo) f(x,z-x) dif x$。
 
 #example("泊松分布的可加性")[
-  设 $X ~ P(lambda_1)$，$Y ~ P(lambda_2)$，且独立，则 $X+Y ~ P(lambda_1+lambda_2)$。
+  #strong[题目]：设 $X ~ P(lambda_1)$，$Y ~ P(lambda_2)$，且独立，则 $X+Y ~ P(lambda_1+lambda_2)$。
 
   #strong[解] 对 $k=0,1,dots$，
   $ P(X+Y=k)=sum_(i=0)^k P(X=i)P(Y=k-i)=sum_(i=0)^k frac(lambda_1^i, i!) "e"^(-lambda_1) frac(lambda_2^(k-i), (k-i)!) "e"^(-lambda_2) $
@@ -362,7 +364,7 @@ $ F_Z(z)=P(X+Y<=z)=integral.double_(x+y<=z) f(x,y) dif x dif y = integral_(-oo)^
 ]
 
 #example("指数分布之和：Erlang 分布")[
-  设 $X,Y$ 独立且都服从 $"Exp"(lambda)$，求 $Z=X+Y$ 的密度。
+  #strong[题目]：设 $X,Y$ 独立且都服从 $"Exp"(lambda)$，求 $Z=X+Y$ 的密度。
 
   #strong[解] 由卷积公式，$z>0$ 时
   $ f_Z(z)=integral_0^z lambda "e"^(-lambda x) lambda "e"^(-lambda(z-x)) dif x = lambda^2 z "e"^(-lambda z). $
@@ -370,7 +372,7 @@ $ F_Z(z)=P(X+Y<=z)=integral.double_(x+y<=z) f(x,y) dif x dif y = integral_(-oo)^
 ]
 
 #example("正态分布的可加性")[
-  设 $X ~ N(mu_1,sigma_1^2)$，$Y ~ N(mu_2,sigma_2^2)$ 且独立，求 $Z=X+Y$ 的密度。
+  #strong[题目]：设 $X ~ N(mu_1,sigma_1^2)$，$Y ~ N(mu_2,sigma_2^2)$ 且独立，求 $Z=X+Y$ 的密度。
 
   #strong[解] 由卷积公式配方可得
   $ Z ~ N(mu_1+mu_2, sigma_1^2+sigma_2^2). $
@@ -388,7 +390,7 @@ $ F_Z(z)=P(X+Y<=z)=integral.double_(x+y<=z) f(x,y) dif x dif y = integral_(-oo)^
 #strong[证明思路]：$F_Z(z)=P(X/Y<=z)=integral.double_(x/y<=z) f(x,y) dif x dif y$，对 $z$ 求导；注意 $y>0$ 与 $y<0$ 时不等式方向不同，故出现 $|y|$。
 
 #example("指数比")[
-  设 $X,Y$ 独立且都服从 $"Exp"(1)$，求 $U=X/(X+Y)$ 的分布。
+  #strong[题目]：设 $X,Y$ 独立且都服从 $"Exp"(1)$，求 $U=X/(X+Y)$ 的分布。
   #strong[解] 令 $U=X/(X+Y)$，$V=X+Y$，则 $X=U V$，$Y=(1-U)V$，$|J|=v$。
   $ f_(U,V)(u,v)="e"^(-v) v, quad 0<u<1, v>0. $
   对 $v$ 积分得 $f_U(u)=integral_0^(+oo) v "e"^(-v) dif v=1$，故 $U ~ U(0,1)$，且 $U$ 与 $V$ 独立。
@@ -409,7 +411,7 @@ $ F_Z(z)=P(X+Y<=z)=integral.double_(x+y<=z) f(x,y) dif x dif y = integral_(-oo)^
   ${X_((1))>z}=inter.big_(i=1)^n {X_i>z}$，故 $F_(min)(z)=1-[1-F(z)]^n$。
 
 #example("最大值与最小值的联合密度")[
-  设 $X,Y$ 独立同分布，密度为 $f$，分布函数为 $F$。令 $U=max(X,Y)$，$V=min(X,Y)$。求 $(U,V)$ 的联合密度。
+  #strong[题目]：设 $X,Y$ 独立同分布，密度为 $f$，分布函数为 $F$。令 $U=max(X,Y)$，$V=min(X,Y)$。求 $(U,V)$ 的联合密度。
 
   #strong[解] 当 $u>v$ 时，事件 ${U=u,V=v}$ 有两种实现：$(X,Y)=(u,v)$ 或 $(v,u)$。由微分法，
   $ g(u,v) = f(u,v)+f(v,u) = 2 f(u) f(v), quad u>v. $
@@ -417,14 +419,14 @@ $ F_Z(z)=P(X+Y<=z)=integral.double_(x+y<=z) f(x,y) dif x dif y = integral_(-oo)^
 ]
 
 #example("极差（作业）")[
-  设 $X_1,dots,X_n$ 独立同分布，密度 $f$，分布 $F$，令 $R=X_((n))-X_((1))$。
+  #strong[题目]：设 $X_1,dots,X_n$ 独立同分布，密度 $f$，分布 $F$，令 $R=X_((n))-X_((1))$。
   求 $R$ 的密度。提示：先求 $(X_((1)),X_((n)))$ 的联合密度，再令 $R=U-V$ 作变换。
   结果：
   $ f_R(r) = n(n-1) integral_(-oo)^(+oo) f(v) f(v+r) [F(v+r)-F(v)]^(n-2) dif v, quad r>0. $
 ]
 
 #example("Rayleigh 分布")[
-  设 $X,Y$ 独立且都服从 $N(0,1)$，求 $R=sqrt(X^2+Y^2)$ 的密度。
+  #strong[题目]：设 $X,Y$ 独立且都服从 $N(0,1)$，求 $R=sqrt(X^2+Y^2)$ 的密度。
 
   #strong[解] 用极坐标 $x=r cos theta$，$y=r sin theta$，$r>0$，$theta in (0,2pi)$，雅可比 $|J|=r$。
   联合密度 $f(x,y)=frac(1,2pi) "e"^(-(x^2+y^2)/2)$，故
@@ -457,7 +459,7 @@ $ F_Z(z)=P(X+Y<=z)=integral.double_(x+y<=z) f(x,y) dif x dif y = integral_(-oo)^
 $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)(y)) abs(J) dif y_1 dots dif y_k. $
 
 #example("线性变换")[
-  设 $(X,Y)$ 有联合密度 $f(x,y)$，$U=2X-Y$，$V=2X+3Y$，求 $(U,V)$ 的联合密度。
+  #strong[题目]：设 $(X,Y)$ 有联合密度 $f(x,y)$，$U=2X-Y$，$V=2X+3Y$，求 $(U,V)$ 的联合密度。
 
   #strong[解] 解出
   $ x=frac(3u+v,8), quad y=frac(v-u,4). $
@@ -468,13 +470,13 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("最大值、最小值的联合分布")[
-  设 $X,Y$ 独立同分布，密度 $f$。令 $U=max(X,Y)$，$V=min(X,Y)$。
+  #strong[题目]：设 $X,Y$ 独立同分布，密度 $f$。令 $U=max(X,Y)$，$V=min(X,Y)$。
   由 §3.5 的结果，$g(u,v)=2 f(u) f(v)$（$u>v$）。
   也可用变换法验证：逆变换有两支 $(x,y)=(u,v)$ 与 $(v,u)$，两支的#hl[雅可比绝对值均为 1]，故相加。
 ]
 
 #example("和与比的联合变换")[
-  设 $X,Y$ 独立同分布，均服从 $"Exp"(1)$。令 $U=X+Y$，$V=X/Y$，求 $(U,V)$ 的联合密度。
+  #strong[题目]：设 $X,Y$ 独立同分布，均服从 $"Exp"(1)$。令 $U=X+Y$，$V=X/Y$，求 $(U,V)$ 的联合密度。
 
   #strong[解] 由 $u=x+y$，$v=x/y$ 解得
   $ x=frac(u v, 1+v), quad y=frac(u, 1+v), quad u>0, v>0. $
@@ -486,7 +488,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("极坐标变换（Box–Muller 思想）")[
-  设 $X,Y$ 独立且都服从 $N(0,1)$，令 $R=sqrt(X^2+Y^2)$，$Theta=arctan(Y/X)$。
+  #strong[题目]：设 $X,Y$ 独立且都服从 $N(0,1)$，令 $R=sqrt(X^2+Y^2)$，$Theta=arctan(Y/X)$。
   由 $x=r cos theta$，$y=r sin theta$，$|J|=r$，得
   $ g(r,theta)=frac(1,2pi) r "e"^(-r^2/2), quad r>0, 0<theta<2pi. $
   于是 $R$ 与 $Theta$ 独立，$Theta ~ U(0,2pi)$，$R$ 服从 Rayleigh 分布。
@@ -521,6 +523,8 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("反例：边缘正态但联合不正态")[
+  #strong[题目]：设 $f(x,y)=frac(1,2pi) exp(-frac(x^2+y^2,2))(1+sin x sin y)$。验证它是联合密度、边缘均为 $N(0,1)$，但联合不是二元正态且 $X,Y$ 不独立。
+
   设
   $ f(x,y)=frac(1,2pi) exp(-frac(x^2+y^2,2)) (1+sin x sin y), quad x,y in RR. $
   它非负且积分为 1。其边缘密度为 $N(0,1)$：
@@ -582,7 +586,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("泊松条件下二项")[
-  设 $X ~ P(lambda_1)$，$Y ~ P(lambda_2)$ 且独立。求在 $X+Y=n$ 条件下 $X$ 的条件分布。
+  #strong[题目]：设 $X ~ P(lambda_1)$，$Y ~ P(lambda_2)$ 且独立。求在 $X+Y=n$ 条件下 $X$ 的条件分布。
 
   #strong[解] 由泊松可加性 $X+Y ~ P(lambda_1+lambda_2)$。对 $0<=k<=n$，
   $ P(X=k mid X+Y=n) = frac(P(X=k)P(Y=n-k), P(X+Y=n)) = frac(frac(lambda_1^k,k!)"e"^(-lambda_1) frac(lambda_2^(n-k),(n-k)!)"e"^(-lambda_2), frac((lambda_1+lambda_2)^n,n!)"e"^(-(lambda_1+lambda_2))) $
@@ -591,7 +595,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("商店顾客")[
-  设某段时间进入商店的人数 $N ~ P(lambda)$，每位顾客购物的概率为 $p$，且各顾客是否购物相互独立。
+  #strong[题目]：设某段时间进入商店的人数 $N ~ P(lambda)$，每位顾客购物的概率为 $p$，且各顾客是否购物相互独立。
   求最终购物人数 $K$ 的分布。
 
   #strong[解] 由泊松分裂，$K ~ P(lambda p)$。也可由全概率公式：
@@ -600,7 +604,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("单位圆的条件密度")[
-  设 $(X,Y)$ 在单位圆上均匀分布，$f(x,y)=1/pi$（$x^2+y^2<=1$）。求给定 $Y=y$ 时 $X$ 的条件密度。
+  #strong[题目]：设 $(X,Y)$ 在单位圆上均匀分布，$f(x,y)=1/pi$（$x^2+y^2<=1$）。求给定 $Y=y$ 时 $X$ 的条件密度。
 
   #strong[解] 对 $|y|<=1$，$f_Y(y)=frac(2 sqrt(1-y^2),pi)$。故
   $ f_(X|Y)(x|y) = frac(1/pi, 2 sqrt(1-y^2)/pi) = frac(1, 2 sqrt(1-y^2)), quad |x|<=sqrt(1-y^2). $
@@ -609,7 +613,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("正态条件")[
-  设 $X ~ N(mu,sigma_1^2)$，在给定 $X=x$ 下 $Y ~ N(x,sigma_2^2)$。求 $Y$ 的边缘分布。
+  #strong[题目]：设 $X ~ N(mu,sigma_1^2)$，在给定 $X=x$ 下 $Y ~ N(x,sigma_2^2)$。求 $Y$ 的边缘分布。
 
   #strong[解] 由连续全概率公式，
   $ f_Y(y)=integral_(-oo)^(+oo) f_X(x) f_(Y|X)(y|x) dif x. $
@@ -635,7 +639,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("E|X−Y| 的计算")[
-  设 $X,Y$ 独立且都服从 $U(0,a)$，求 $E|X-Y|$。
+  #strong[题目]：设 $X,Y$ 独立且都服从 $U(0,a)$，求 $E|X-Y|$。
 
   #strong[解] 联合密度 $f(x,y)=1/a^2$（$0<x,y<a$）。
   $ E|X-Y| = integral_0^a integral_0^a |x-y| frac(1,a^2) dif x dif y = frac(1,a^2) dot 2 integral_0^a integral_0^x (x-y) dif y dif x = frac(2,a^2) integral_0^a frac(x^2,2) dif x = frac(a,3). $
@@ -650,7 +654,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("超几何分布的期望")[
-  设 $X ~ H(N,M,n)$。令 $X_i$ 表示第 $i$ 次抽到次品（取 1）或正品（取 0），则 $X=sum_(i=1)^n X_i$。
+  #strong[题目]：设 $X ~ H(N,M,n)$。令 $X_i$ 表示第 $i$ 次抽到次品（取 1）或正品（取 0），则 $X=sum_(i=1)^n X_i$。
   无论放回与否，$op("E")(X_i)=M/N$，故
   $ op("E")(X)=sum_(i=1)^n op("E")(X_i) = frac(n M, N). $
   #strong[关键]：线性性不需要独立性；超几何的 $X_i$ 并不独立，但期望仍可加。
@@ -689,7 +693,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
   等号成立当且仅当存在不全为零的 $a,b$ 使 $P(a X+b Y=0)=1$。
 
 #example("不相关但不独立")[
-  设 $X ~ N(0,1)$，$Y=X^2$。求 $op("Cov")(X,Y)$。
+  #strong[题目]：设 $X ~ N(0,1)$，$Y=X^2$。求 $op("Cov")(X,Y)$。
 
   #strong[解] $op("E")(X)=0$，$op("E")(X Y)=op("E")(X^3)=0$（奇函数对称），故
   $ op("Cov")(X,Y)=0-0 dot op("E")(Y)=0. $
@@ -698,7 +702,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("协方差计算")[
-  设 $(X,Y)$ 的密度为 $f(x,y)=3x$（$0<y<x<1$）。求 $op("Cov")(X,Y)$。
+  #strong[题目]：设 $(X,Y)$ 的密度为 $f(x,y)=3x$（$0<y<x<1$）。求 $op("Cov")(X,Y)$。
 
   #strong[解]
   $ op("E")(X)=integral_0^1 integral_0^x x dot 3x dif y dif x = integral_0^1 3x^3 dif x = frac(3,4), $
@@ -722,7 +726,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("多项分布的协方差矩阵")[
-  设 $(X_1,dots,X_k) ~ "Mult"(n;p_1,dots,p_k)$，即 $n$ 次独立试验中第 $i$ 类结果出现 $X_i$ 次，
+  #strong[题目]：设 $(X_1,dots,X_k) ~ "Mult"(n;p_1,dots,p_k)$，即 $n$ 次独立试验中第 $i$ 类结果出现 $X_i$ 次，
   $sum_i p_i=1$，$sum_i X_i=n$。则
   $ op("E")(X_i)=n p_i, quad op("Var")(X_i)=n p_i(1-p_i), quad op("Cov")(X_i,X_j)=-n p_i p_j quad (i!=j). $
   协方差矩阵为 $Sigma=n("diag"(p)-p p')$，其中 $p=(p_1,dots,p_k)'$。
@@ -736,7 +740,7 @@ $ P(Y=y)=P(X=g^(-1)(y)) approx f(g^(-1)(y)) abs(dif x_1 dots dif x_k) = f(g^(-1)
 ]
 
 #example("投资组合（Markowitz）")[
-  两支股票：Cinematics 年回报率 $X$，期望 10%，标准差 8%；RTV 年回报率 $Y$，期望 10%，标准差 4%；
+  #strong[题目]：两支股票：Cinematics 年回报率 $X$，期望 10%，标准差 8%；RTV 年回报率 $Y$，期望 10%，标准差 4%；
   相关系数 $rho=-0.75$。设投资组合 $Z=a X+(1-a)Y$。
   (1) 求 $E Z$；(2) 求 $op("Var")(Z)$；(3) 求最优 $a$。
 
@@ -782,6 +786,8 @@ $ op("E")[op("E")(X mid Y)] = integral_(-oo)^(+oo) paren(integral_(-oo)^(+oo) x 
 ]
 
 #example("熵的计算")[
+  #strong[题目]：计算 Bernoulli、离散均匀、指数、正态分布的熵，并比较甲、乙两位射手的熵。
+
   + 伯努利 $B(1,p)$：$H=-p log p-(1-p)log(1-p)$，在 $p=1/2$ 时最大为 $log 2$；
   + 均匀分布 $U{1,dots,m}$：$H=log m$；
   + 指数分布 $"Exp"(lambda)$：$H=1-ln lambda$；
@@ -805,17 +811,11 @@ $ op("E")[op("E")(X mid Y)] = integral_(-oo)^(+oo) paren(integral_(-oo)^(+oo) x 
 ]
 
 #note("信息量与概率论的联系")[
-  熵、KL 散度、互信息是机器学习与统计推断的基础工具：
-  + 最大熵原理：在已知约束下选熵最大的分布；
-  + 交叉熵损失：$H(P,Q)=-sum p log q$，最小化它等价于最小化 $D_"KL"(P||Q)$；
-  + 互信息可用于特征选择、独立性检验。
+  熵、KL 散度、互信息是机器学习与统计推断的基础工具：最大熵原理选熵最大的分布；交叉熵损失 $H(P,Q)=-sum p log q$ 最小化等价于最小化 $D_"KL"(P||Q)$；互信息可用于特征选择、独立性检验。
 ]
 
 #extend("本章到后续")[
-  + #strong[联合分布 → Copula]：边缘分布 + 相依结构（Copula）才能确定联合分布；本章的“边缘不能反推联合”在金融相关性建模中就是 Copula 的作用。
-  + #strong[条件分布 → 回归]：$op("E")(Y mid X=x)$ 就是回归函数；线性回归、机器学习中的条件均值都在这里。
-  + #strong[协方差 → PCA / 因子模型]：协方差矩阵的特征值分解是主成分分析的核心。
-  + #strong[熵 / 互信息 → 机器学习]：交叉熵损失、互信息特征选择、变分推断都建立在本章补充内容上。
+  联合分布 + 相依结构（Copula）$->$ 相关性建模；$op("E")(Y mid X=x)$ $->$ 回归函数；协方差矩阵特征值分解 $->$ PCA / 因子模型；熵 / 互信息 $->$ 交叉熵、特征选择与变分推断。
 ]
 
 == 本章方法总结
@@ -835,14 +835,7 @@ $ op("E")[op("E")(X mid Y)] = integral_(-oo)^(+oo) paren(integral_(-oo)^(+oo) x 
   [联合], [协方差 / 相关系数], [$E(X Y)-E X E Y$，$rho=op("Cov")(X,Y)/sqrt(op("Var")(X) op("Var")(Y))$],
 )
 
-#block(inset: 0em)[
-  #set text(size: 9pt)
-  #strong[易错点]：
-  + 由边缘分布臆造联合分布（必须给出相依结构）；
-  + 求边缘密度时积分限写错（先画支撑区域）；
-  + 判断独立性时忽略支撑区域是否直积；
-  + 卷积忘雅可比、条件密度方向写反、极值 $[F]^n$ 与 $1-(1-F)^n$ 弄混、 雅可比方向 / 绝对值取错。
-]
+
 
 #selfcheck[
   + 已知边缘分布能唯一确定联合分布吗？还需要什么信息？

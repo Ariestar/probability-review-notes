@@ -27,8 +27,8 @@
 #set text(font: ("Times New Roman", "SimSun"), size: 10pt, lang: "zh", region: "cn")
 #set par(
   justify: true,
-  leading: 0.72em,
-  spacing: 0.88em,
+  leading: 0.68em,
+  spacing: 0.80em,
   first-line-indent: (amount: 2em, all: false),
 )
 #set heading(numbering: (..n) => {
@@ -129,9 +129,9 @@
 ]
 
 #note("页码索引（本版）")[
-  章首：第 1–7 章分别在 p.6 / 20 / 36 / 51 / 60 / 69 / 89；
-  章末闭卷自测：p.19 / 35 / 50 / 59 / 68 / 88 / 101；
-  附录总表从 p.102 开始；公式速查、易错清单与考前速记在附录后半。
+  章首：第 1–7 章分别在 p.6 / 20 / 36 / 50 / 59 / 68 / 88；
+  章末闭卷自测：p.19 / 35 / 49 / 58 / 67 / 87 / 100；
+  附录总表从 p.101 开始；公式速查、易错清单与考前速记在附录后半。
 ]
 
 

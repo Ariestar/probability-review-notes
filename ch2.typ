@@ -56,7 +56,7 @@
 ]
 
 #example("两枚骰子的收益")[
-  掷两枚骰子，规定：点数和为 12 中奖 1 万元，和为 11 中奖 5000 元，和为 10 中奖 1000 元，其余不中奖。
+  #strong[题目]：掷两枚骰子，规定：点数和为 12 中奖 1 万元，和为 11 中奖 5000 元，和为 10 中奖 1000 元，其余不中奖。
   用 $X$ 表示参与者收益，则 $X$ 是随机变量：
   $ X(omega) = cases(10000 & quad omega=(6,6), 5000 & quad omega in {(5,6),(6,5)}, 1000 & quad omega in {(4,6),(5,5),(6,4)}, 0 & quad "其他") $
   更清楚地，$P(X=10000)=1/36$，$P(X=5000)=2/36$，$P(X=1000)=3/36$，$P(X=0)=30/36$。
@@ -83,7 +83,7 @@
 ]
 
 #example("靶盘上的距离")[
-  一个靶子是半径为 2 m 的圆盘，设击中靶上任一同心圆盘上的点的概率与该圆盘面积成正比，
+  #strong[题目]：一个靶子是半径为 2 m 的圆盘，设击中靶上任一同心圆盘上的点的概率与该圆盘面积成正比，
   且每一枪都能击中靶子。$X$ 表示弹着点与圆心的距离，求 $X$ 的分布函数。
 
   #strong[解] 当 $x<0$ 时，$F(x)=0$；当 $x>=2$ 时，$F(x)=1$；当 $0<=x<2$ 时，由面积比
@@ -160,7 +160,7 @@
 ]
 
 #example("灯泡的一级品率")[
-  某类灯泡使用时数在 1500 小时以上为一级品，已知一批产品的一级品率为 0.2。现抽取 20 只检查，
+  #strong[题目]：某类灯泡使用时数在 1500 小时以上为一级品，已知一批产品的一级品率为 0.2。现抽取 20 只检查，
   求其中恰有 $k$ 只一级品的概率。
 
   #strong[解] 设 $X$ 为 20 只中一级品的只数，则 $X ~ B(20,0.2)$，
@@ -169,7 +169,7 @@
 ]
 
 #example("2017 年美联航超售事件")[
-  航空公司希望“所有到达机场的乘客均能登机”的概率不小于 95%。历史数据显示，购票后不能到达机场的乘客比例为 2%。
+  #strong[题目]：航空公司希望“所有到达机场的乘客均能登机”的概率不小于 95%。历史数据显示，购票后不能到达机场的乘客比例为 2%。
   对于波音 747-400（408 个座位），最多可以超售几张票？
 
   #strong[解] 设超售 $m$ 张，则售票 $n=408+m$ 张，到达人数 $X ~ B(n,0.98)$。
@@ -178,7 +178,7 @@
 ]
 
 #example("设备维修与备份")[
-  有 80 台设备，每台发生故障的概率为 0.01，各台是否故障相互独立。
+  #strong[题目]：有 80 台设备，每台发生故障的概率为 0.01，各台是否故障相互独立。
   (1) 若分给 4 名维修工，每人负责 20 台，求每名维修工“至少 2 台同时故障”的概率；
   (2) 若 80 台共用 3 名维修工，求“至少 4 台同时故障”的概率。
 
@@ -190,7 +190,7 @@
 ]
 
 #example("基因频率的抽样分布")[
-  在一个有 $N$ 个个体的群体中，某基因有 $2N$ 个等位基因。设某等位基因的频率为 $p$，随机抽取 $2N$ 个基因，
+  #strong[题目]：在一个有 $N$ 个个体的群体中，某基因有 $2N$ 个等位基因。设某等位基因的频率为 $p$，随机抽取 $2N$ 个基因，
   求其中恰有 $j$ 个该等位基因的概率。
 
   #strong[解] 把每个基因看作一次伯努利试验（是该等位基因的概率为 $p$），则
@@ -226,6 +226,8 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("卢瑟福的 α 粒子实验")[
+  #strong[题目]：卢瑟福和盖革观测到 2608 次、每次 7.5 秒的 α 粒子数共 10094 个。说明为什么 7.5 秒内粒子数可用泊松分布描述，并用数据检验。
+
   1910 年，卢瑟福和盖革观察放射性物质放射的 α 粒子：共观测 2608 次，每次 7.5 秒，共观测到 10094 个 α 粒子，
   平均每次 $lambda=10094/2608=3.87$。用 $X$ 表示 7.5 秒内放射的 α 粒子数，则 $X ~ P(3.87)$。
   观测频率与泊松概率高度吻合：
@@ -251,7 +253,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("交通事故次数")[
-  某繁忙汽车站每天有大量汽车通过，每辆汽车在某段时间内出事故的概率为 0.001，该段时间内有 1000 辆汽车通过。
+  #strong[题目]：某繁忙汽车站每天有大量汽车通过，每辆汽车在某段时间内出事故的概率为 0.001，该段时间内有 1000 辆汽车通过。
   求事故次数不小于 2 的概率。
 
   #strong[解] 设 $X$ 为事故次数，$X ~ B(1000,0.001)$。
@@ -273,7 +275,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("导弹发射井")[
-  A 国有 100 个发射井，其中 10 个是真的，90 个是假的。敌方要摧毁全部真井，至少需要摧毁多少个发射井，
+  #strong[题目]：A 国有 100 个发射井，其中 10 个是真的，90 个是假的。敌方要摧毁全部真井，至少需要摧毁多少个发射井，
   才能以 90% 的概率保证真井都被摧毁？
 
   #strong[解] 设摧毁 $n$ 个井，其中真井数为 $X ~ H(100,10,n)$。要求
@@ -367,7 +369,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 #strong[证明]：$P(X>s+t mid X>s)=frac(P(X>s+t),P(X>s))=frac("e"^(-lambda(s+t)),"e"^(-lambda s))="e"^(-lambda t)=P(X>t)$。
 
 #example("指数分布的来源：泊松过程")[
-  用 $X_1$ 表示卢瑟福实验中从开始观测到第 1 个 α 粒子出现的等待时间，证明 $X_1 ~ "Exp"(mu)$。
+  #strong[题目]：用 $X_1$ 表示卢瑟福实验中从开始观测到第 1 个 α 粒子出现的等待时间，证明 $X_1 ~ "Exp"(mu)$。
 
   #strong[解] 设 $N(t)$ 表示时间段 $(0,t]$ 内观测到的 α 粒子数，则 $N(t) ~ P(mu t)$。
   事件 ${X_1>t}$ 等价于 ${N(t)=0}$，故
@@ -402,6 +404,8 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("降雨量与风速")[
+  #strong[题目]：解释为什么降水量、最大风速常用 Gamma 分布描述，并说明形状参数与尺度参数的作用。
+
   在气象学中，干旱地区的年、季或月降水量常被认为服从 Gamma 分布；指定时间段内的最大风速也常用 Gamma 分布描述。
   Gamma 分布的形状参数 $alpha$ 控制“偏态”，$beta$ 控制“尺度”。
 ]
@@ -442,7 +446,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("温度调节器")[
-  将一台温度调节器放在贮存液体的容器内，调节器设定在 $d degree "C"$，液体温度 $X$ 服从 $N(d,0.5^2)$。
+  #strong[题目]：将一台温度调节器放在贮存液体的容器内，调节器设定在 $d degree "C"$，液体温度 $X$ 服从 $N(d,0.5^2)$。
   (1) 若 $d=90$，求 $X<89$ 的概率；(2) 要求液体温度至少为 80 度的概率不低于 0.99，问 $d$ 至少为多少？
 
   #strong[解] (1) $P(X<89)=Phi((89-90)/0.5)=Phi(-2)=1-Phi(2)=0.0228$。
@@ -454,7 +458,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("机床加工的合格率")[
-  某机床加工某种部件，其长度 $X ~ N(10, 36 times 10^(-6))$，规定长度在 $10 +- 0.01$ 内为合格品。
+  #strong[题目]：某机床加工某种部件，其长度 $X ~ N(10, 36 times 10^(-6))$，规定长度在 $10 +- 0.01$ 内为合格品。
   求该机床生产一件部件为合格品的概率。
 
   #strong[解] 此处 $sigma^2=36 times 10^(-6)$，故 $sigma=6 times 10^(-3)=0.006$。
@@ -463,7 +467,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("既不离散也不连续：截断数据")[
-  设 $X ~ "Exp"(lambda)$ 表示某种指标的潜在真值，但仪器最大只能测量 42；当 $X>42$ 时仪器爆表，
+  #strong[题目]：设 $X ~ "Exp"(lambda)$ 表示某种指标的潜在真值，但仪器最大只能测量 42；当 $X>42$ 时仪器爆表，
   实际观测值记为 $Y=min(X,42)$。求 $Y$ 的分布。
 
   #strong[解] $Y$ 在 $[0,42)$ 上连续，但在 $42$ 处有概率堆积：
@@ -493,7 +497,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("离散型函数分布")[
-  设 $X$ 的分布律为
+  #strong[题目]：设 $X$ 的分布律为
 
   #table(
     columns: (auto, auto, auto, auto, auto, auto, auto),
@@ -536,7 +540,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("标准化")[
-  设 $X ~ N(mu,sigma^2)$，求 $Z=(X-mu)/sigma$ 的密度。
+  #strong[题目]：设 $X ~ N(mu,sigma^2)$，求 $Z=(X-mu)/sigma$ 的密度。
 
   #strong[解] $g(x)=(x-mu)/sigma$ 严格增，反函数 $x=sigma z+mu$，$dif x/dif z=sigma$。故
   $ f_Z(z) = f_X(sigma z+mu) sigma = frac(1,sqrt(2pi)) "e"^(-z^2/2), $
@@ -544,7 +548,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("线性变换")[
-  设 $X ~ N(mu,sigma^2)$，$Y=a X+b$（$a!=0$）。求 $Y$ 的分布。
+  #strong[题目]：设 $X ~ N(mu,sigma^2)$，$Y=a X+b$（$a!=0$）。求 $Y$ 的分布。
 
   #strong[解] 反函数 $x=(y-b)/a$，$|dif x/dif y|=1/|a|$。故
   $ f_Y(y) = frac(1,|a|) f_X(frac(y-b,a)) = frac(1,sqrt(2pi)|a|sigma) exp(-frac((y-b-a mu)^2, 2 a^2 sigma^2)), $
@@ -554,7 +558,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("Weibull 分布")[
-  设 $X ~ "Exp"(1)$，定义 $Y=(X/a)^(1/b)$（$a>0,b>0$），求 $Y$ 的密度。
+  #strong[题目]：设 $X ~ "Exp"(1)$，定义 $Y=(X/a)^(1/b)$（$a>0,b>0$），求 $Y$ 的密度。
 
   #strong[解] 反函数 $x=a y^b$，$dif x/dif y=a b y^(b-1)$。由 $f_X(x)="e"^(-x)$（$x>0$）得
   $ f_Y(y) = "e"^(-a y^b) a b y^(b-1), quad y>0. $
@@ -563,7 +567,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("对数正态分布")[
-  设 $X ~ N(mu,sigma^2)$，$Y="e"^X$，求 $Y$ 的密度。
+  #strong[题目]：设 $X ~ N(mu,sigma^2)$，$Y="e"^X$，求 $Y$ 的密度。
 
   #strong[解] 反函数 $x=ln y$，$dif x/dif y=1/y$（$y>0$）。故
   $ f_Y(y) = frac(1,sqrt(2pi) sigma y) exp(-frac((ln y-mu)^2, 2 sigma^2)), quad y>0. $
@@ -572,7 +576,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("卡方分布（自由度 1）")[
-  设 $X ~ N(0,1)$，$Y=X^2$，求 $Y$ 的密度。
+  #strong[题目]：设 $X ~ N(0,1)$，$Y=X^2$，求 $Y$ 的密度。
 
   #strong[解] 方程 $x^2=y$ 有两个根 $x_1=sqrt(y)$，$x_2=-sqrt(y)$（$y>0$），且 $|dif x/dif y|=1/(2sqrt(y))$。由微分法，
   $ f_Y(y) = phi(sqrt(y)) frac(1,2sqrt(y)) + phi(-sqrt(y)) frac(1,2sqrt(y)) = frac(1,sqrt(2pi)) y^(-1/2) "e"^(-y/2), quad y>0. $
@@ -580,7 +584,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("非单调变换：Y=sin X")[
-  设 $X$ 的密度为 $f_X(x)=2x/pi^2$（$0<x<pi$），定义 $Y=sin X$，求 $Y$ 的密度。
+  #strong[题目]：设 $X$ 的密度为 $f_X(x)=2x/pi^2$（$0<x<pi$），定义 $Y=sin X$，求 $Y$ 的密度。
 
   #strong[解] 当 $y in (0,1)$ 时，方程 $sin x=y$ 在 $(0,pi)$ 内有两个根
   $ x_1=arcsin y, quad x_2=pi-arcsin y, $
@@ -633,7 +637,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("分赌本问题（Pascal）")[
-  甲、乙两人各出赌金 50 法郎，约定五局三胜者赢得全部 100 法郎。当甲胜 2 局、乙胜 1 局时，赌博被迫中止。
+  #strong[题目]：甲、乙两人各出赌金 50 法郎，约定五局三胜者赢得全部 100 法郎。当甲胜 2 局、乙胜 1 局时，赌博被迫中止。
   问如何分赌金才公平？
 
   #strong[解] 若继续赌两局，结果有四种等可能：甲甲、甲乙、乙甲、乙乙。
@@ -653,7 +657,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("二项分布的 E[X(X−1)]")[
-  设 $X ~ B(n,p)$，求 $E[X(X-1)]$。
+  #strong[题目]：设 $X ~ B(n,p)$，求 $E[X(X-1)]$。
 
   #strong[解] 直接用 LOTUS：
   $ E[X(X-1)] = sum_(k=0)^n k(k-1) C_n^k p^k q^(n-k). $
@@ -696,7 +700,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("赌场中的期望")[
-  在澳门赌场，庄家从 6 副（每副 52 张）扑克中随机发给你两张。若两张是一对，庄家赔你 10 倍赌注；否则你输掉赌注。
+  #strong[题目]：在澳门赌场，庄家从 6 副（每副 52 张）扑克中随机发给你两张。若两张是一对，庄家赔你 10 倍赌注；否则你输掉赌注。
   若下注 100 元，你每局期望赢多少？
 
   #strong[解] 设 $X$ 为一局获利，$a=100$。6 副牌共 312 张，每个点数有 24 张。两张是一对的概率为
@@ -707,7 +711,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("投资决策")[
-  某人有 10 万元，投资某项目：成功概率 30%，可获利 8 万元；失败概率 70%，将损失 2 万元。
+  #strong[题目]：某人有 10 万元，投资某项目：成功概率 30%，可获利 8 万元；失败概率 70%，将损失 2 万元。
   若存入银行，同期利率 5%。问是否投资？
 
   #strong[解] 投资的期望获利：
@@ -717,7 +721,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("分组验血")[
-  在人数很多的团体中普查某种疾病，需抽检 $N$ 个人的血。有两种方法：
+  #strong[题目]：在人数很多的团体中普查某种疾病，需抽检 $N$ 个人的血。有两种方法：
   (1) 逐人化验，需 $N$ 次；
   (2) 每 $k$ 人一组，混合化验。若混合血为阴性，则这 $k$ 人只需 1 次；若为阳性，再对这 $k$ 人逐个化验，共需 $k+1$ 次。
   设每人血呈阳性的概率为 $p$，各人独立。求每组平均化验次数，并选择最优 $k$。
@@ -729,7 +733,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("截断数据的期望")[
-  设 $X ~ "Exp"(lambda)$，$lambda=1/37$，但仪器最大只能测量 42，实际观测 $Y=min(X,42)$。求 $E Y$。
+  #strong[题目]：设 $X ~ "Exp"(lambda)$，$lambda=1/37$，但仪器最大只能测量 42，实际观测 $Y=min(X,42)$。求 $E Y$。
 
   #strong[解]
   $ E Y = integral_0^42 x lambda "e"^(-lambda x) dif x + 42 P(X>=42). $
@@ -739,7 +743,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("生产多少件产品")[
-  某公司研发新产品，估计售出一件可获利 $m$ 元，积压一件则损失 $n$ 元。设销售量 $Y ~ "Exp"(1/theta)$，
+  #strong[题目]：某公司研发新产品，估计售出一件可获利 $m$ 元，积压一件则损失 $n$ 元。设销售量 $Y ~ "Exp"(1/theta)$，
   问应生产多少件，才能使利润的期望最大？
 
   #strong[解] 设生产 $x$ 件，利润函数为
@@ -754,7 +758,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("报童问题（离散版）")[
-  某报童每天潜在需求 $X ~ P(lambda)$。每卖出一份报纸赚 $a$ 元，卖不掉退回则每份赔 $b$ 元。
+  #strong[题目]：某报童每天潜在需求 $X ~ P(lambda)$。每卖出一份报纸赚 $a$ 元，卖不掉退回则每份赔 $b$ 元。
   若每天购进 $n$ 份，求期望利润，并给出最优进货量。
 
   #strong[解] 实际卖出量 $Y=min(X,n)$，利润
@@ -767,7 +771,7 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("机场停站次数")[
-  一架飞机载有 20 位乘客，旅途中有 10 个车站可以下客。若到达某站没有乘客下车，就不停车。
+  #strong[题目]：一架飞机载有 20 位乘客，旅途中有 10 个车站可以下客。若到达某站没有乘客下车，就不停车。
   设每位乘客在各站下车等可能且相互独立。求停站次数 $X$ 的期望。
 
   #strong[解] 令 $X_i$ 表示第 $i$ 站是否有人下车。无人下车的概率为 $(9/10)^20$，故
@@ -778,20 +782,20 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("比值期望")[
-  设 $X_1,dots,X_n$ 独立同分布，期望存在。证明对任意 $k<=n$，
+  #strong[题目]：设 $X_1,dots,X_n$ 独立同分布，期望存在。证明对任意 $k<=n$，
   $ E(frac(sum_(i=1)^k X_i, sum_(i=1)^n X_i)) = frac(k,n). $
   #strong[提示] 由对称性，每个 $X_i$ 在总和中的“平均份额”相同，故每个的期望份额为 $1/n$；前 $k$ 个共 $k/n$。
 ]
 
 #example("单位圆上的平均半径")[
-  设 $(X,Y)$ 在单位圆 $D={x^2+y^2<=1}$ 上均匀分布，求 $E sqrt(X^2+Y^2)$。
+  #strong[题目]：设 $(X,Y)$ 在单位圆 $D={x^2+y^2<=1}$ 上均匀分布，求 $E sqrt(X^2+Y^2)$。
 
   #strong[解] 联合密度 $f(x,y)=1/pi$（圆面积 $pi$）。故
   $ E R = integral.double_D sqrt(x^2+y^2) frac(1,pi) dif x dif y = frac(1,pi) integral_0^(2pi) integral_0^1 r dot r dif r dif theta = frac(1,pi) dot 2pi dot frac(1,3) = frac(2,3). $
 ]
 
 #example("负二项分布的期望与方差")[
-  设 $X ~ "NB"(k,p)$（第 $k$ 次成功所需的试验次数）。把 $X$ 写成 $k$ 个独立几何变量之和：
+  #strong[题目]：设 $X ~ "NB"(k,p)$（第 $k$ 次成功所需的试验次数）。把 $X$ 写成 $k$ 个独立几何变量之和：
   $ X=G_1+dots+G_k$，其中 $G_i ~ G(p)$ 表示第 $i-1$ 次成功到第 $i$ 次成功之间的等待次数。
   则
   $ E X = frac(k,p), quad op("Var")(X) = frac(k(1-p), p^2). $
@@ -818,6 +822,8 @@ $ = frac(lambda^k, k!) dot frac(n(n-1)dots(n-k+1), n^k) dot (1-lambda/n)^n (1-la
 ]
 
 #example("两位射手的稳定性")[
+  #strong[题目]：甲、乙命中环数的分布如下，两人的期望都是 9。比较两人的稳定性，并说明方差在评价中的意义。
+
   甲、乙两射手的命中环数分布为：
 
   #table(
@@ -884,7 +890,7 @@ $ op("Var")(X) = integral_(-oo)^(+oo) (x-E X)^2 f(x) dif x >= integral_({|x-E X|
 ]
 
 #example("Pareto 分布：厚尾")[
-  设 $X$ 服从 Pareto 分布，密度为
+  #strong[题目]：设 $X$ 服从 Pareto 分布，密度为
   $ f(x) = k theta^k x^(-(k+1)), quad x>=theta, quad k>0, theta>0. $
   求 $E X$ 与 $op("Var")(X)$。
 

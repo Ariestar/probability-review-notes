@@ -199,7 +199,7 @@
 )
 
 #example("第九周 2.1-5：指数分布的矩与偏度峰度")[
-  设 $X ~ "Exp"(lambda)$，求 $mu_k=op("E")(X^k)$、中心矩、变异系数、偏度与峰度。
+  #strong[题目]：设 $X ~ "Exp"(lambda)$，求 $mu_k=op("E")(X^k)$、中心矩、变异系数、偏度与峰度。
 
   #strong[解] 由 $integral_0^(+oo) x^k lambda "e"^(-lambda x) dif x=k!/lambda^k$，得
   $ mu_k = frac(k!, lambda^k), quad mu_1=frac(1,lambda), mu_2=frac(2,lambda^2), mu_3=frac(6,lambda^3), mu_4=frac(24,lambda^4). $
@@ -210,7 +210,7 @@
 ]
 
 #example("第九周 2.1-8：卡方(2) 的分布函数与分位数")[
-  设 $X$ 的密度为 $f(x)=frac(1,2)"e"^(-x/2)$（$x>0$），求 $F(x)$ 与 $x_(0.1),x_(0.5),x_(0.9)$。
+  #strong[题目]：设 $X$ 的密度为 $f(x)=frac(1,2)"e"^(-x/2)$（$x>0$），求 $F(x)$ 与 $x_(0.1),x_(0.5),x_(0.9)$。
 
   #strong[解] $x<=0$ 时 $F=0$；$x>0$ 时
   $ F(x)=integral_0^x frac(1,2)"e"^(-t/2) dif t=1-"e"^(-x/2). $
@@ -219,14 +219,14 @@
 ]
 
 #example("第九周 2.1-11：正态分位数")[
-  设 $X ~ N(4000,60^2)$，求 $x$ 使 $P(X>x)=0.05$。
+  #strong[题目]：设 $X ~ N(4000,60^2)$，求 $x$ 使 $P(X>x)=0.05$。
 
   #strong[解] 标准化 $Z=(X-4000)\/60$，则 $P(Z>(x-4000)\/60)=0.05$，故 $(x-4000)\/60=z_(0.05)=1.645$，
   $ x=4000+60 times 1.645=4098.7. $
 ]
 
 #example("第九周 3.3-6：U(0,1)+Exp(1) 的卷积")[
-  设 $X ~ U(0,1)$，$Y ~ "Exp"(1)$，且独立，求 $Z=X+Y$ 的密度。
+  #strong[题目]：设 $X ~ U(0,1)$，$Y ~ "Exp"(1)$，且独立，求 $Z=X+Y$ 的密度。
 
   #strong[解] 由卷积公式 $f_Z(z)=integral_0^1 f_Y(z-x) dif x$，被积函数非零要求 $z-x>0$。
   + $0<z<1$：$x in (0,z)$，
@@ -237,7 +237,7 @@
 ]
 
 #example("第十周 3.4-15：均匀分布的最大值与最小值")[
-  设 $X_1,dots,X_n$ 独立同分布，均服从 $U(0,theta)$。令 $Y=max X_i$，$Z=min X_i$，求 $E Y$ 与 $E Z$。
+  #strong[题目]：设 $X_1,dots,X_n$ 独立同分布，均服从 $U(0,theta)$。令 $Y=max X_i$，$Z=min X_i$，求 $E Y$ 与 $E Z$。
 
   #strong[解] $F(x)=x/theta$（$0<x<theta$），故
   $ F_Y(y)=(y/theta)^n, quad E Y=integral_0^theta y dot n y^(n-1)/theta^n dif y=frac(n theta,n+1); $
@@ -246,7 +246,7 @@
 ]
 
 #example("第十周 3.4-7：三角形密度下的 E|X−Y|")[
-  设 $(X,Y)$ 的密度为 $f(x,y)=2$（$0<y<x<1$），求 $E|X-Y|$。
+  #strong[题目]：设 $(X,Y)$ 的密度为 $f(x,y)=2$（$0<y<x<1$），求 $E|X-Y|$。
 
   #strong[解] 在支撑域上 $x>y$，故 $|X-Y|=X-Y$。
   $ op("E")X=integral_0^1 integral_0^x x dot 2 dif y dif x=frac(2,3), quad
@@ -256,7 +256,7 @@
 ]
 
 #example("第十周 3.4-17：库存问题的条件期望")[
-  某商店每周进货量 $X ~ U(10,20)$，需求量 $Y ~ U(10,20)$，且相互独立。每售出一单位获利 1000 元；
+  #strong[题目]：某商店每周进货量 $X ~ U(10,20)$，需求量 $Y ~ U(10,20)$，且相互独立。每售出一单位获利 1000 元；
   若需求超过进货量，可从其他商店调剂，每单位获利 500 元。求周平均利润。
 
   #strong[解] 利润
